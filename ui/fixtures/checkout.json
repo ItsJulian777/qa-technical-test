@@ -1,0 +1,24 @@
+{
+  "valid": {
+    "firstName": "Julian",
+    "lastName": "QA",
+    "postalCode": "110111"
+  },
+  "missingFields": [
+    {
+      "case": "UI-CHK-02 sin nombre",
+      "data": { "lastName": "QA", "postalCode": "110111" },
+      "error": "Error: First Name is required"
+    },
+    {
+      "case": "UI-CHK-03 sin apellido",
+      "data": { "firstName": "Julian", "postalCode": "110111" },
+      "error": "Error: Last Name is required"
+    },
+    {
+      "case": "UI-CHK-04 sin código postal",
+      "data": { "firstName": "Julian", "lastName": "QA" },
+      "error": "Error: Postal Code is required"
+    }
+  ]
+}

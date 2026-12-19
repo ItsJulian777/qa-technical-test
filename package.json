@@ -1,0 +1,22 @@
+{
+  "name": "qa-technical-test",
+  "version": "1.0.0",
+  "description": "Prueba técnica QA: automatización UI (SauceDemo) y API (Restful Booker) con Cypress",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "clean:reports": "node -e \"['reports/mochawesome','reports/html','reports/screenshots','reports/mochawesome-merged.json'].forEach(p=>require('fs').rmSync(p,{recursive:true,force:true}))\"",
+    "test": "npm run clean:reports && cypress run",
+    "test:ui": "cypress run --spec \"ui/e2e/**/*.cy.js\"",
+    "test:api": "cypress run --spec \"api/tests/**/*.cy.js\"",
+    "test:ci": "npm run clean:reports && cypress run --browser chrome",
+    "report": "mochawesome-merge \"reports/mochawesome/*.json\" -o reports/mochawesome-merged.json && marge reports/mochawesome-merged.json -o reports/html -f index --reportTitle \"QA Technical Test - UI y API\" --charts"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "cypress": "^16.6.0",
+    "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}

@@ -1,0 +1,67 @@
+# Copia este archivo a .github/workflows/ci.yml (GitHub solo lee workflows desde esa carpeta)
+name: QA Tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch: # permite lanzarlo manualmente desde la pestaña Actions
+
+jobs:
+  cypress-ui-api:
+    name: Cypress - UI y API
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      # 1. Obtener código
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Instalar dependencias
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # 3. Ejecutar pruebas automatizadas (UI + API)
+      - name: Ejecutar pruebas
+        id: tests
+        run: npm run test:ci
+
+      # 4. Generar reportes (aunque las pruebas fallen)
+      - name: Generar reporte HTML
+        if: always()
+        run: npm run report
+
+      - name: Publicar reportes como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-cypress-${{ github.run_number }}
+          path: |
+            reports/html/
+            reports/mochawesome-merged.json
+            reports/screenshots/
+          if-no-files-found: warn
+          retention-days: 14
+
+      # 5. Indicar si fue exitoso o fallido
+      - name: Resumen de la ejecución
+        if: always()
+        run: |
+          echo "## Resultado de las pruebas UI + API" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.tests.outcome }}" = "success" ]; then
+            echo "✅ **Exitoso**: todas las pruebas pasaron." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ **Fallido**: revisa el artefacto *reporte-cypress-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ -f reports/mochawesome-merged.json ]; then
+            node -e "const s=require('./reports/mochawesome-merged.json').stats; console.log('| Tests | Pasaron | Fallaron | Duración |\n|---|---|---|---|\n| '+s.tests+' | '+s.passes+' | '+s.failures+' | '+(s.duration/1000).toFixed(1)+' s |')" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  # El job de rendimiento (k6) se agregará en el paso 8
