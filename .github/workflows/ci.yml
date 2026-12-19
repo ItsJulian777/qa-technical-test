@@ -64,4 +64,63 @@ jobs:
             node -e "const s=require('./reports/mochawesome-merged.json').stats; console.log('| Tests | Pasaron | Fallaron | Duración |\n|---|---|---|---|\n| '+s.tests+' | '+s.passes+' | '+s.failures+' | '+(s.duration/1000).toFixed(1)+' s |')" >> $GITHUB_STEP_SUMMARY
           fi
 
-  # El job de rendimiento (k6) se agregará en el paso 8
+  # Job independiente: corre en paralelo al de Cypress (no lo retrasa ~2,5 min)
+  performance-k6:
+    name: k6 - Rendimiento GET /booking
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      # 1. Obtener código
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Instalar k6 (misma versión que en local para resultados comparables)
+      - name: Instalar k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+
+      # 3. Ejecutar la prueba de carga. Si un threshold no se cumple, k6 termina con error
+      #    y el job queda en rojo.
+      - name: Ejecutar prueba de carga
+        id: perf
+        run: k6 run performance/get-bookings.load.js
+
+      # 4. Publicar reportes (aunque la prueba falle)
+      - name: Publicar reportes como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-k6-${{ github.run_number }}
+          path: |
+            reports/k6-summary.html
+            reports/k6-summary.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      # 5. Indicar si fue exitoso o fallido, con las métricas principales
+      - name: Resumen de la ejecución
+        if: always()
+        run: |
+          echo "## Resultado de la prueba de rendimiento (10 VUs, GET /booking)" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.perf.outcome }}" = "success" ]; then
+            echo "✅ **Exitoso**: se cumplen todos los thresholds." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ **Fallido**: no se cumplió algún threshold. Revisa el artefacto *reporte-k6-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
+          fi
+          if [ -f reports/k6-summary.json ]; then
+            node -e "
+              const m = require('./reports/k6-summary.json').metrics || {};
+              const v = (k) => (m[k] && m[k].values) || {};
+              const d = v('http_req_duration{endpoint:get_bookings}');
+              const f = v('http_req_failed{endpoint:get_bookings}');
+              const r = v('http_reqs');
+              const ms = (x) => (typeof x === 'number' ? x.toFixed(0) + ' ms' : 'n/d');
+              const pct = (x) => (typeof x === 'number' ? (x * 100).toFixed(2) + ' %' : 'n/d');
+              console.log('| Promedio | P90 | P95 | Throughput | Errores |');
+              console.log('|---|---|---|---|---|');
+              console.log('| ' + ms(d.avg) + ' | ' + ms(d['p(90)']) + ' | ' + ms(d['p(95)']) + ' | ' +
+                (typeof r.rate === 'number' ? r.rate.toFixed(2) + ' req/s' : 'n/d') + ' | ' + pct(f.rate) + ' |');
+            " >> $GITHUB_STEP_SUMMARY
+          fi
