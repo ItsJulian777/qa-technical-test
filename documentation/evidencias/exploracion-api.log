@@ -1,0 +1,118 @@
+Exploración de Restful Booker - 2026-12-20T12:32:09.586Z
+
+================================================================================
+[H0] Warm-up / health check
+GET /ping
+→ Status: 201 Created (1056 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Created
+
+================================================================================
+[A1] Autenticación con credenciales válidas
+POST /auth
+Body enviado: {"username":"admin","password":"password123"}
+→ Status: 200 OK (333 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"token":"8f1a7fb34cf16be"}
+
+================================================================================
+[A2] Autenticación con credenciales inválidas
+POST /auth
+Body enviado: {"username":"admin","password":"clave-incorrecta"}
+→ Status: 200 OK (100 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"reason":"Bad credentials"}
+
+================================================================================
+[B1] Crear reserva válida (status de creación)
+POST /booking
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 200 OK (112 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"bookingid":693,"booking":{"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}}
+
+================================================================================
+[B2] Crear reserva sin campo obligatorio (firstname)
+POST /booking
+Body enviado: {"lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 500 Internal Server Error (108 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Internal Server Error
+
+================================================================================
+[B3] Crear reserva con checkout ANTERIOR al checkin
+POST /booking
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-15","checkout":"2027-01-10"},"additionalneeds":"Breakfast"}
+→ Status: 200 OK (116 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"bookingid":695,"booking":{"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-15","checkout":"2027-01-10"},"additionalneeds":"Breakfast"}}
+
+================================================================================
+[B4] Crear reserva con totalprice no numérico
+POST /booking
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":"abc","depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 200 OK (114 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"bookingid":696,"booking":{"firstname":"Explorer","lastname":"QA","totalprice":null,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}}
+
+================================================================================
+[B5] Crear reserva con totalprice negativo
+POST /booking
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":-500,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 200 OK (102 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"bookingid":697,"booking":{"firstname":"Explorer","lastname":"QA","totalprice":-500,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}}
+
+================================================================================
+[B6] Crear reserva con body vacío
+POST /booking
+Body enviado: {}
+→ Status: 500 Internal Server Error (105 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Internal Server Error
+
+================================================================================
+[D0] Crear reserva para eliminar
+POST /booking
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 200 OK (104 ms)
+→ Content-Type: application/json; charset=utf-8
+→ Body: {"bookingid":699,"booking":{"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}}
+
+================================================================================
+[D1] Eliminar reserva (status de DELETE)
+DELETE /booking/699
+→ Status: 201 Created (108 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Created
+
+================================================================================
+[D2] Consultar reserva eliminada (formato del 404)
+GET /booking/699
+→ Status: 404 Not Found (107 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Not Found
+
+================================================================================
+[D3] Eliminar de nuevo una reserva ya eliminada
+DELETE /booking/699
+→ Status: 405 Method Not Allowed (106 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Method Not Allowed
+
+================================================================================
+[N1] Consultar id inexistente
+GET /booking/999999999
+→ Status: 404 Not Found (100 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Not Found
+
+================================================================================
+[N2] Actualizar sin token
+PUT /booking/1
+Body enviado: {"firstname":"Explorer","lastname":"QA","totalprice":100,"depositpaid":true,"bookingdates":{"checkin":"2027-01-10","checkout":"2027-01-15"},"additionalneeds":"Breakfast"}
+→ Status: 403 Forbidden (103 ms)
+→ Content-Type: text/plain; charset=utf-8
+→ Body: Forbidden
+
+Limpieza: 4 reserva(s) eliminada(s): 693, 695, 696, 697
