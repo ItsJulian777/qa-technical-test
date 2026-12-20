@@ -156,6 +156,15 @@ node api/exploratory/explorar-hallazgos.mjs
 
 No forma parte de la suite. Reproduce los comportamientos sospechosos de la API y muestra request y response de cada uno; se usó para confirmar los hallazgos. Elimina las reservas que crea.
 
+### Generación de evidencias
+
+```bash
+npm test && npm run report && npm run perf   # genera los reportes locales
+npm run evidencias                           # toma las capturas
+```
+
+Usa `cypress.evidence.config.js` y el spec `ui/evidence/evidencias.cy.js` (no forman parte de la regresión ni del pipeline). Captura las páginas del pipeline en GitHub, los reportes locales y la reproducción de los hallazgos de UI, y las guarda en `documentation/evidencias/`.
+
 ### Pipeline
 
 El workflow `.github/workflows/ci.yml` se ejecuta automáticamente en:
@@ -232,15 +241,17 @@ Detalle completo en [04-reporte-de-hallazgos.md](documentation/04-reporte-de-hal
 | Evidencia | Archivo |
 |---|---|
 | Pipeline exitoso | [01-pipeline-exitoso.png](documentation/evidencias/01-pipeline-exitoso.png) |
-| Pull request con el pipeline fallido | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
-| Reporte HTML del run fallido | [03-reporte-fallido.png](documentation/evidencias/03-reporte-fallido.png) |
+| Pull request con el pipeline fallido (pestaña *Checks*: Cypress ❌, k6 ✅) | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
+| Resumen del run fallido (Cypress ❌, k6 ✅, reportes publicados igual) | [03-run-fallido.png](documentation/evidencias/03-run-fallido.png) |
 | Reporte HTML de Cypress (UI + API) | [04-reporte-cypress.png](documentation/evidencias/04-reporte-cypress.png) |
 | Reporte de k6 | [05-reporte-k6.png](documentation/evidencias/05-reporte-k6.png) |
-| DEF-01: compra con carrito vacío | [DEF-01-checkout-carrito-vacio.png](documentation/evidencias/DEF-01-checkout-carrito-vacio.png) |
+| DEF-01: resumen y confirmación de una compra con carrito vacío | [DEF-01b-resumen-carrito-vacio.png](documentation/evidencias/DEF-01b-resumen-carrito-vacio.png) · [DEF-01-checkout-carrito-vacio.png](documentation/evidencias/DEF-01-checkout-carrito-vacio.png) |
 | DEF-02: código postal inválido | [DEF-02-codigo-postal-invalido.png](documentation/evidencias/DEF-02-codigo-postal-invalido.png) |
 | Log de exploración de la API | [exploracion-api.log](documentation/evidencias/exploracion-api.log) |
 
-La ejecución fallida se provocó de forma intencional en el pull request [`demo/pipeline-fallido`](https://github.com/ItsJulian777/qa-technical-test/pulls), cambiando una aserción. Se dejó sin fusionar para conservar la evidencia.
+La ejecución fallida se provocó de forma intencional en el [pull request #1](https://github.com/ItsJulian777/qa-technical-test/pull/1) (rama `demo/pipeline-fallido`), cambiando una aserción del Flujo 2. Se dejó sin fusionar para conservar la evidencia. Ejecuciones de referencia: [run exitoso](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626486135) · [run fallido](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626962054).
+
+Las capturas se generan automáticamente con Cypress (`npm run evidencias`, ver [`ui/evidence/evidencias.cy.js`](ui/evidence/evidencias.cy.js)), lo que las hace reproducibles.
 
 ---
 

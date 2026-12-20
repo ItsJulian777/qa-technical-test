@@ -66,7 +66,9 @@ El flujo avanza en todos los pasos y finaliza con la pantalla de confirmación *
 Se pueden generar órdenes sin productos. En un sistema real esto crearía pedidos vacíos en el back-office, podría disparar notificaciones o procesos de despacho sin contenido y ensucia los indicadores de ventas. Es una regla de negocio básica del checkout que no está implementada.
 
 **Evidencia**
-`documentation/evidencias/DEF-01-checkout-carrito-vacio.png` *(captura de la confirmación con el carrito vacío)*
+- [Resumen del pedido con el carrito vacío](evidencias/DEF-01b-resumen-carrito-vacio.png)
+- [Confirmación de la compra vacía](evidencias/DEF-01-checkout-carrito-vacio.png)
+- Reproducción automatizada: `ui/evidence/evidencias.cy.js`
 
 ---
 
@@ -100,7 +102,8 @@ Datos de envío inválidos llegan al pedido, con riesgo de entregas fallidas o r
 No existe un requerimiento explícito del formato esperado. Se reporta porque la ausencia total de validación es un riesgo; la regla concreta (países y formatos admitidos) debería definirse con negocio.
 
 **Evidencia**
-`documentation/evidencias/DEF-02-codigo-postal-invalido.png`
+- [Resumen del checkout con el código postal `abc!@#`](evidencias/DEF-02-codigo-postal-invalido.png)
+- Reproducción automatizada: `ui/evidence/evidencias.cy.js`
 
 ---
 

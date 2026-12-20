@@ -11,6 +11,7 @@
     "test:api": "cypress run --spec \"api/tests/**/*.cy.js\"",
     "test:ci": "npm run clean:reports && cypress run --browser chrome",
     "perf": "k6 run performance/get-bookings.load.js",
+    "evidencias": "cypress run --config-file cypress.evidence.config.js",
     "report": "mochawesome-merge \"reports/mochawesome/*.json\" -o reports/mochawesome-merged.json && marge reports/mochawesome-merged.json -o reports/html -f index --reportTitle \"QA Technical Test - UI y API\" --charts"
   },
   "devDependencies": {
