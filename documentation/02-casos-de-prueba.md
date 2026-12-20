@@ -141,3 +141,159 @@
 **No automatizados (❌):** casos de bajo valor que ya quedan cubiertos de forma implícita (UI-CAR-06), los que no tienen un requerimiento claro contra el cual afirmar (UI-CHK-09) o los que se controlan en el diseño de la prueba (UI-CAR-03).
 
 > Los casos marcados como *posible hallazgo* se ejecutan y, si el comportamiento real se aparta del esperado, se documentan en el reporte de hallazgos.
+
+---
+
+## 6. Especificación de escenarios en Gherkin (BDD)
+
+Los escenarios principales se especifican en Gherkin para que negocio y QA compartan una descripción legible del comportamiento esperado. **No se automatizan con Cucumber** en esta entrega (ver la justificación al final). Las pruebas automatizadas en Cypress implementan exactamente estos escenarios.
+
+### 6.1 Compra en SauceDemo (Flujo 1)
+
+```gherkin
+# language: es
+Característica: Compra de productos con validación de montos
+  Como cliente de la tienda
+  Quiero comprar productos y ver montos correctos
+  Para pagar exactamente lo que corresponde
+
+  Antecedentes:
+    Dado que el usuario inició sesión como "standard_user"
+
+  # UI-CAT-01, UI-CHK-05, UI-CHK-06, UI-CHK-07
+  Escenario: Compra del producto de menor y de mayor precio
+    Cuando ordena el catálogo por "Price (low to high)"
+    Entonces los productos se muestran ordenados de menor a mayor precio
+    Cuando agrega al carrito el producto de menor precio del catálogo
+    Y agrega al carrito el producto de mayor precio del catálogo
+    Entonces el contador del carrito muestra 2
+    Y el carrito contiene exactamente esos 2 productos con el precio del catálogo
+    Cuando completa el checkout con datos válidos
+    Entonces el subtotal es igual a la suma de los precios de los productos seleccionados
+    Y el subtotal más el impuesto es igual al total
+    Cuando finaliza la compra
+    Entonces se muestra el mensaje "Thank you for your order!"
+    Y el carrito queda vacío
+```
+
+### 6.2 Carrito y validaciones del checkout (Flujo 2)
+
+```gherkin
+# language: es
+Característica: Gestión del carrito y datos obligatorios del checkout
+  Como cliente de la tienda
+  Quiero administrar los productos de mi carrito
+  Para comprar solo lo que necesito, con mis datos completos
+
+  Antecedentes:
+    Dado que el usuario inició sesión como "standard_user"
+
+  # UI-CAR-01, UI-CAR-02, UI-CHK-01
+  Escenario: Eliminar el producto de mayor precio e intentar continuar sin datos
+    Cuando agrega al carrito 3 productos con precios distintos
+    Entonces el contador del carrito muestra 3
+    Cuando elimina del carrito el producto de mayor precio
+    Entonces el contador del carrito muestra 2
+    Y el carrito conserva los otros 2 productos
+    Cuando inicia el checkout y continúa sin completar los datos
+    Entonces se muestra el error "Error: First Name is required"
+    Y permanece en el paso de información del comprador
+
+  # UI-CHK-02 a UI-CHK-04
+  Esquema del escenario: Checkout con un dato obligatorio faltante
+    Dado que tiene productos en el carrito
+    Cuando inicia el checkout con nombre "<nombre>", apellido "<apellido>" y código postal "<codigo_postal>"
+    Y pulsa continuar
+    Entonces se muestra el error "<mensaje>"
+    Y permanece en el paso de información del comprador
+
+    Ejemplos:
+      | nombre | apellido | codigo_postal | mensaje                        |
+      |        | QA       | 110111        | Error: First Name is required  |
+      | Julian |          | 110111        | Error: Last Name is required   |
+      | Julian | QA       |               | Error: Postal Code is required |
+
+  # UI-CHK-08 · Comportamiento esperado no implementado (DEF-01)
+  Escenario: No se permite comprar con el carrito vacío
+    Dado que el carrito está vacío
+    Cuando intenta iniciar el checkout
+    Entonces el sistema no permite continuar
+    Y se informa que el carrito está vacío
+```
+
+### 6.3 Ciclo de vida de una reserva (API)
+
+```gherkin
+# language: es
+Característica: Ciclo de vida de una reserva en Restful Booker
+  Como sistema cliente de la API
+  Quiero crear, consultar, actualizar y eliminar reservas
+  Para gestionar reservas de forma confiable
+
+  Antecedentes:
+    Dado que el servicio está disponible
+    Y se obtuvo un token de autenticación válido
+
+  # API-BK-01 a API-BK-09
+  Escenario: Crear, consultar, actualizar y eliminar una reserva
+    Cuando crea una reserva con datos válidos
+    Entonces la respuesta tiene status 200 y cumple el esquema de creación
+    Y los datos recibidos son iguales a los enviados
+    Y se obtiene un "bookingid"
+    Cuando consulta la reserva con ese "bookingid"
+    Entonces la respuesta tiene status 200 y los datos coinciden con los creados
+    Cuando actualiza el nombre, el precio total y las necesidades adicionales
+    Entonces la respuesta tiene status 200 y refleja los cambios
+    Y al consultarla de nuevo los cambios persisten y los demás campos se conservan
+    Cuando elimina la reserva
+    Entonces la respuesta tiene el status de éxito definido por la API
+    Y al consultarla de nuevo la respuesta tiene status 404
+    Y cada respuesta llega dentro del tiempo máximo configurado
+
+  # API-NEG-01, API-NEG-02
+  Esquema del escenario: Operaciones protegidas sin token
+    Dado que existe una reserva creada
+    Cuando intenta <operacion> la reserva sin token
+    Entonces la respuesta tiene status 403
+    Y la reserva <estado>
+
+    Ejemplos:
+      | operacion  | estado                         |
+      | actualizar | conserva sus datos originales  |
+      | eliminar   | sigue existiendo               |
+
+  # API-NEG-03
+  Escenario: Consultar una reserva inexistente
+    Cuando consulta una reserva con un id que no existe
+    Entonces la respuesta tiene status 404
+
+  # API-NEG-04
+  Escenario: Crear una reserva con un campo obligatorio faltante
+    Cuando crea una reserva sin el campo "firstname"
+    Entonces el request es rechazado
+    Y no se genera un "bookingid"
+```
+
+### 6.4 Rendimiento
+
+```gherkin
+# language: es
+Característica: Capacidad del endpoint de consulta de reservas
+
+  # PERF-01
+  Escenario: GET /booking soporta 10 usuarios concurrentes
+    Dado que el servidor fue precalentado con una petición previa
+    Cuando 10 usuarios virtuales consultan "/booking" durante 2 minutos tras un ramp-up de 30 segundos
+    Entonces el percentil 90 del tiempo de respuesta es menor a 1,5 segundos
+    Y el percentil 95 del tiempo de respuesta es menor a 2 segundos
+    Y el porcentaje de errores es menor al 1 %
+```
+
+### 6.5 ¿Por qué no se automatizó con Cucumber?
+
+- **El enunciado no lo exige.** Los criterios de evaluación se centran en la selección dinámica, la fórmula, las esperas explícitas y el CRUD, que ya están cubiertos.
+- **Riesgo de compatibilidad.** Cypress 16 eliminó `Cypress.env()`, API de la que dependían versiones del preprocesador de Cucumber para Cypress; integrarlo implicaba un riesgo técnico sin aumentar la cobertura.
+- **Legibilidad de la lógica.** La selección dinámica por precio y la validación en centavos quedan más claras en un solo spec que repartidas en *step definitions*.
+- **Mismo valor de comunicación.** Los escenarios Gherkin de esta sección ya cumplen la función de especificación compartida con negocio.
+
+En un proyecto real, con participación de negocio en la definición de criterios de aceptación, se propone automatizar estos `.feature` con Cucumber (ver conclusiones).

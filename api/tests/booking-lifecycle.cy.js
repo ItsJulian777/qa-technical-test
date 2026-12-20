@@ -138,8 +138,8 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
         cy.log(`Status recibido: ${res.status}`);
         expect(res.status, 'el request es rechazado').to.be.at.least(400);
         expect(res.body, 'no se genera un bookingid').not.to.have.property('bookingid');
-        // Lo correcto sería 400 Bad Request con un mensaje descriptivo.
-        // Si la API responde 500, se documenta como hallazgo (error del servidor ante un input inválido).
+        // La API responde 500 Internal Server Error. Lo correcto sería 400 Bad Request con un
+        // mensaje descriptivo: documentado como hallazgo DEF-07.
       });
     });
   });
