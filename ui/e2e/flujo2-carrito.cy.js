@@ -36,7 +36,7 @@ describe('Flujo 2 - Carrito y validaciones', () => {
   it('agrega 3 productos, elimina el de mayor precio y valida el error del checkout sin datos', () => {
     // 2 y 3. Agregar 3 productos diferentes y validar el contador
     addThreeProducts().then((selected) => {
-      HeaderComponent.cartCountShouldBe(3);
+      HeaderComponent.cartCountShouldBe(4); //FALLO INTENCIONAL
 
       HeaderComponent.openCart();
       CartPage.shouldBeVisible();
