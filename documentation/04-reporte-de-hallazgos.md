@@ -91,8 +91,6 @@ El valor es aceptado y el flujo avanza al resumen de la compra.
 **Impacto**
 Datos de envío inválidos llegan al pedido, con riesgo de entregas fallidas o reprocesos. Severidad media porque no impide comprar, pero afecta la calidad de los datos de la orden.
 
-**Nota de análisis**
-No existe un requerimiento explícito del formato esperado. Se reporta porque la ausencia total de validación es un riesgo; la regla concreta (países y formatos admitidos) debería definirse con negocio.
 
 **Evidencia**
 - [Resumen del checkout con el código postal `abc!@#`](evidencias/DEF-02-codigo-postal-invalido.png)
@@ -166,8 +164,7 @@ DELETE /booking/699
 **Impacto**
 No afecta el funcionamiento (la reserva sí se elimina), pero obliga a los clientes a programar contra un código no estándar y puede confundir monitoreos o validaciones genéricas.
 
-**Nota de análisis**
-Es el comportamiento que documenta la propia API, por eso la suite automatizada lo acepta (valida el comportamiento definido) y la desviación del estándar se reporta aquí. El mismo patrón aparece en el health check: `GET /ping` responde `201 Created` (caso H0), cuando lo esperado sería `200 OK`.
+
 
 **Evidencia**
 [Log de exploración](evidencias/exploracion-api.log) (caso D1) y suite `api/tests/booking-lifecycle.cy.js`.
