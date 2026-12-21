@@ -70,13 +70,13 @@ Escala: **Probabilidad** e **Impacto** de 1 (bajo) a 3 (alto). **Nivel = P × I*
 
 ## 6. Herramientas seleccionadas
 
-| Herramienta | Uso | Justificación |
-|---|---|---|
-| **Cypress** (JavaScript) | UI y API | Espera automática y reintento de aserciones (elimina la necesidad de *sleeps*), capturas en fallos y `cy.request` para API. Un solo runner y un solo lenguaje para ambas suites dentro del mismo repositorio |
-| **mochawesome** | Reportes UI / API | Reportes HTML legibles que se publican como artefactos del pipeline |
-| **ajv** / esquemas JSON | Validación de estructura de la API | Valida el contrato de la respuesta, no solo campos sueltos |
-| **GitHub Actions** | CI/CD | Integración nativa con el repositorio, triggers de push y PR, publicación de artefactos |
-| **k6** | Rendimiento | Scripts en JavaScript versionados junto al resto del código; `stages` para modelar ramp-up y duración; percentiles P90/P95 nativos; `thresholds` que definen de antemano el criterio de aceptación y hacen fallar el pipeline si no se cumplen; binario liviano para CI. Cypress no es apto para carga (un navegador por prueba, ejecución secuencial) |
+| Herramienta | Uso |
+|---|---|
+| **Cypress** (JavaScript) | UI y API | 
+| **mochawesome** | Reportes UI / API | 
+| **ajv** / esquemas JSON | 
+| **GitHub Actions** | 
+| **k6** | Rendimiento | 
 
 ## 7. Estrategia de automatización
 
