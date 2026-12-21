@@ -30,13 +30,13 @@ Solución de la prueba técnica
 ## Herramientas utilizadas
 
 | Herramienta | Versión | Uso | Por qué |
-|---|---|---|---|
-| **Cypress** | 16.x | Pruebas UI y API | Reintento automático de aserciones (elimina los *sleeps*), capturas en fallos y `cy.request` para API. Un solo runner y un solo lenguaje para ambas suites |
-| **ajv** | 8.x | Validación de esquemas JSON | Valida el contrato completo de la respuesta (tipos, obligatorios, formato), no solo campos sueltos |
-| **mochawesome** | 8.x | Reportes de Cypress | Reporte HTML con gráficas, que se publica como artefacto del pipeline |
-| **k6** | 2.4.0 | Prueba de carga | Scripts en JavaScript versionados con el código, P90/P95 nativos y *thresholds* que definen el criterio de aceptación antes de ejecutar y hacen fallar el pipeline si no se cumplen |
-| **GitHub Actions** | — | CI/CD | Integración nativa con el repositorio, triggers de push y PR, publicación de artefactos y resumen por ejecución |
-| **Node.js** | 18+ (probado con 24) | Entorno de ejecución | Requerido por Cypress y por el script de exploración |
+|---|---|---|
+| **Cypress** | 16.x | Pruebas UI y API | 
+| **ajv** | 8.x | Validación de esquemas JSON | 
+| **mochawesome** | 8.x | Reportes de Cypress | 
+| **k6** | 2.4.0 | Prueba de carga 
+| **GitHub Actions** | — | CI/CD | I
+| **Node.js** | 18+ (probado con 24) | Entorno de ejecución |
 
 ---
 
