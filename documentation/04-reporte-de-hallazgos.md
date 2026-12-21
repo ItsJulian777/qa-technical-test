@@ -27,14 +27,7 @@
 | Media | Comportamiento incorrecto que puede inducir errores en usuarios o integraciones, con impacto acotado |
 | Baja | Desviación de estándares o convenciones, sin impacto funcional directo |
 
-## Ambiente
 
-| Componente | Detalle |
-|---|---|
-| SauceDemo | https://www.saucedemo.com · usuario `standard_user` · navegador Chrome (Windows) |
-| Restful Booker | https://restful-booker.herokuapp.com (instancia pública) |
-| Herramientas | Cypress 16.6.0, Node.js 24, script de exploración `api/exploratory/explorar-hallazgos.mjs` (salida completa en `documentation/evidencias/exploracion-api.log`) |
-| Fecha | 2026-12-19 |
 
 ---
 
