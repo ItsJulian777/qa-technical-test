@@ -79,7 +79,26 @@ Warm-up: `/ping` respondió 201 en 149 ms y `/booking` 200 en 113 ms, por lo que
 - Restful Booker es un **ambiente público y compartido**: la carga de otros usuarios y los reinicios periódicos pueden alterar resultados en otras ejecuciones.
 - La carga se generó desde **un único origen** (equipo local). Los resultados incluyen la latencia de esa red y no representan usuarios distribuidos geográficamente.
 
-## 6. Evidencia
+## 6. Segunda ejecución (verificación de consistencia)
 
-- Reporte HTML: `reports/k6-summary.html`
-- Métricas completas: `reports/k6-summary.json`
+La prueba se volvió a ejecutar el 2026-12-21 con la misma configuración, para comprobar que los resultados son reproducibles:
+
+| Métrica | 1.ª ejecución (2026-12-19) | 2.ª ejecución (2026-12-21) |
+|---|---|---|
+| Peticiones medidas | 1.187 | 1.176 |
+| Tiempo promedio | 137 ms | 150 ms |
+| Mediana | 107 ms | 106 ms |
+| P90 | 210 ms | 205 ms |
+| P95 | 216 ms | 214 ms |
+| Máximo | 246 ms | 6.103 ms |
+| Throughput | 7,8 peticiones/s | 7,8 peticiones/s |
+| Errores | 0 % | 0 % |
+| Thresholds | Todos se cumplen | Todos se cumplen |
+
+Los resultados son consistentes: los percentiles, el throughput y la ausencia de errores prácticamente no cambian. La diferencia está en un **pico aislado de 6,1 s** en la segunda ejecución, originado en el servidor (`http_req_waiting` máximo de 6.102 ms). Ese pico eleva el promedio, pero no afecta el P90 ni el P95. Esto muestra por qué los criterios de aceptación se definieron sobre percentiles y no sobre el promedio o el máximo, que son sensibles a valores atípicos; en un servicio de producción, un pico así merecería seguimiento en el monitoreo. La conclusión de la sección 5 se mantiene.
+
+## 7. Evidencia
+
+- Reporte HTML (2.ª ejecución): [`documentation/reportes/k6-summary.html`](reportes/k6-summary.html)
+- Métricas completas (2.ª ejecución): [`documentation/reportes/k6-summary.json`](reportes/k6-summary.json)
+- Captura del reporte de la 1.ª ejecución: [`documentation/evidencias/05-reporte-k6.png`](evidencias/05-reporte-k6.png)

@@ -1,0 +1,454 @@
+{
+  "stats": {
+    "suites": 4,
+    "tests": 11,
+    "passes": 11,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 11,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2026-12-21T05:05:11.218Z",
+    "end": "2026-12-21T05:05:38.200Z",
+    "duration": 26982
+  },
+  "results": [
+    {
+      "uuid": "d0bd4a9b-e502-4c65-b390-b608ab5f61e7",
+      "title": "",
+      "fullFile": "ui\\e2e\\flujo2-carrito.cy.js",
+      "file": "ui\\e2e\\flujo2-carrito.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5afe8ab3-0234-45dc-aa9b-b9f8ff8296ab",
+          "title": "Flujo 2 - Carrito y validaciones",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "agrega 3 productos, elimina el de mayor precio y valida el error del checkout sin datos",
+              "fullTitle": "Flujo 2 - Carrito y validaciones agrega 3 productos, elimina el de mayor precio y valida el error del checkout sin datos",
+              "timedOut": null,
+              "duration": 2508,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 2 y 3. Agregar 3 productos diferentes y validar el contador\naddThreeProducts().then(selected => {\n  _HeaderComponent.default.cartCountShouldBe(3);\n  _HeaderComponent.default.openCart();\n  _CartPage.default.shouldBeVisible();\n  _CartPage.default.getItems().then(items => {\n    expect(items, 'el carrito contiene los 3 productos seleccionados').to.have.deep.members(selected);\n    // 4. Identificar el de mayor precio leyendo los precios DEL CARRITO\n    const maxPrice = Math.max(...items.map(i => i.price));\n    const mostExpensive = items.filter(i => i.price === maxPrice);\n    expect(mostExpensive, 'existe un único producto con el precio máximo').to.have.length(1);\n    const [toRemove] = mostExpensive;\n    const remaining = items.filter(i => i.name !== toRemove.name);\n    cy.log(`Eliminando el de mayor precio: ${toRemove.name} (${(0, _money.formatCents)(toRemove.price)})`);\n    _CartPage.default.removeItem(toRemove.name);\n    // 5. El contador se actualiza a 2 y el carrito conserva exactamente los otros dos\n    _HeaderComponent.default.cartCountShouldBe(2);\n    _CartPage.default.getItems().then(itemsAfter => {\n      expect(itemsAfter, 'productos restantes en el carrito').to.have.deep.members(remaining);\n    });\n  });\n});\n// 6 y 7. Intentar continuar sin datos obligatorios\n_CartPage.default.goToCheckout();\n_CheckoutPage.default.continue();\n_CheckoutPage.default.errorShouldBe('Error: First Name is required');\n_CheckoutPage.default.shouldStayOnInformationStep();\n_HeaderComponent.default.cartCountShouldBe(2);",
+              "err": {},
+              "uuid": "6a1cd903-e20e-4e77-9ac9-f90dd59d8ab3",
+              "parentUUID": "5afe8ab3-0234-45dc-aa9b-b9f8ff8296ab",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [
+            {
+              "uuid": "ab8d9f32-ce58-4fa1-aba4-5488e5731e73",
+              "title": "Checkout con un dato obligatorio faltante",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "UI-CHK-02 sin nombre: muestra \"Error: First Name is required\"",
+                  "fullTitle": "Flujo 2 - Carrito y validaciones Checkout con un dato obligatorio faltante UI-CHK-02 sin nombre: muestra \"Error: First Name is required\"",
+                  "timedOut": null,
+                  "duration": 2092,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "_CheckoutPage.default.fillInformation(data);\n_CheckoutPage.default.continue();\n_CheckoutPage.default.errorShouldBe(error);\n_CheckoutPage.default.shouldStayOnInformationStep();",
+                  "err": {},
+                  "uuid": "df8ff584-19b4-49a1-b7d9-b8870a53f1d3",
+                  "parentUUID": "ab8d9f32-ce58-4fa1-aba4-5488e5731e73",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "UI-CHK-03 sin apellido: muestra \"Error: Last Name is required\"",
+                  "fullTitle": "Flujo 2 - Carrito y validaciones Checkout con un dato obligatorio faltante UI-CHK-03 sin apellido: muestra \"Error: Last Name is required\"",
+                  "timedOut": null,
+                  "duration": 2014,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "_CheckoutPage.default.fillInformation(data);\n_CheckoutPage.default.continue();\n_CheckoutPage.default.errorShouldBe(error);\n_CheckoutPage.default.shouldStayOnInformationStep();",
+                  "err": {},
+                  "uuid": "29d75864-05f3-46ba-821b-a21171375538",
+                  "parentUUID": "ab8d9f32-ce58-4fa1-aba4-5488e5731e73",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "UI-CHK-04 sin código postal: muestra \"Error: Postal Code is required\"",
+                  "fullTitle": "Flujo 2 - Carrito y validaciones Checkout con un dato obligatorio faltante UI-CHK-04 sin código postal: muestra \"Error: Postal Code is required\"",
+                  "timedOut": null,
+                  "duration": 2011,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "_CheckoutPage.default.fillInformation(data);\n_CheckoutPage.default.continue();\n_CheckoutPage.default.errorShouldBe(error);\n_CheckoutPage.default.shouldStayOnInformationStep();",
+                  "err": {},
+                  "uuid": "8a9c3607-5331-4909-8719-20559105aa59",
+                  "parentUUID": "ab8d9f32-ce58-4fa1-aba4-5488e5731e73",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "df8ff584-19b4-49a1-b7d9-b8870a53f1d3",
+                "29d75864-05f3-46ba-821b-a21171375538",
+                "8a9c3607-5331-4909-8719-20559105aa59"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 6117,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [
+            "6a1cd903-e20e-4e77-9ac9-f90dd59d8ab3"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2508,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "b0d0be95-010d-4f1c-9e7a-63cb3f1ca643",
+      "title": "",
+      "fullFile": "ui\\e2e\\smoke.cy.js",
+      "file": "ui\\e2e\\smoke.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0ff66e2e-a7d5-4b65-a015-7351dbce3ae2",
+          "title": "Smoke",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "carga la página de login",
+              "fullTitle": "Smoke carga la página de login",
+              "timedOut": null,
+              "duration": 638,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/');\ncy.get('[data-test=\"login-button\"]').should('be.visible');",
+              "err": {},
+              "uuid": "1feef1e5-2570-4a53-a6fe-788b6b24bdb8",
+              "parentUUID": "0ff66e2e-a7d5-4b65-a015-7351dbce3ae2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "1feef1e5-2570-4a53-a6fe-788b6b24bdb8"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 638,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "af27c730-d163-4de6-8da4-eefb66be7e81",
+      "title": "",
+      "fullFile": "api\\tests\\booking-lifecycle.cy.js",
+      "file": "api\\tests\\booking-lifecycle.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c4418ac1-3bd4-4c6f-ad57-bbb0618f8160",
+          "title": "API Restful Booker - Ciclo de vida de una reserva",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "crea, consulta, actualiza y elimina una reserva (API-BK-01 a 09)",
+              "fullTitle": "API Restful Booker - Ciclo de vida de una reserva crea, consulta, actualiza y elimina una reserva (API-BK-01 a 09)",
+              "timedOut": null,
+              "duration": 2212,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const payload = (0, _bookingBuilder.buildBooking)();\nconst changes = {\n  firstname: `${payload.firstname}Upd`,\n  totalprice: 275,\n  additionalneeds: 'Late checkout'\n};\nconst updatedPayload = _objectSpread(_objectSpread({}, payload), changes);\n// 1 y 2. Crear la reserva y validar la creación\n(0, _bookingApi.createBooking)(payload).then(res => {\n  expect(res.status, 'POST /booking status').to.eq(200);\n  expect(res.headers['content-type']).to.include('application/json');\n  (0, _schemaValidator.expectSchema)(res.body, _booking.createBookingResponseSchema, 'respuesta de creación');\n  expect(res.body.booking, 'datos enviados vs. recibidos').to.deep.equal(payload);\n  (0, _bookingApi.expectResponseTime)(res, 'POST /booking');\n  bookingId = res.body.bookingid;\n  cy.log(`bookingid generado: ${bookingId}`);\n});\ncy.then(() => (0, _bookingApi.getBooking)(bookingId)).then(res => {\n  expect(res.status, 'GET /booking/{id} status').to.eq(200);\n  (0, _schemaValidator.expectSchema)(res.body, _booking.bookingSchema, 'reserva consultada');\n  expect(res.body, 'la reserva consultada coincide con la creada').to.deep.equal(payload);\n  (0, _bookingApi.expectResponseTime)(res, 'GET /booking/{id}');\n});\ncy.then(() => (0, _bookingApi.updateBooking)(bookingId, updatedPayload, token)).then(res => {\n  expect(res.status, 'PUT /booking/{id} status').to.eq(200);\n  (0, _schemaValidator.expectSchema)(res.body, _booking.bookingSchema, 'respuesta de actualización');\n  expect(res.body, 'la respuesta refleja los cambios').to.deep.equal(updatedPayload);\n  (0, _bookingApi.expectResponseTime)(res, 'PUT /booking/{id}');\n});\ncy.then(() => (0, _bookingApi.getBooking)(bookingId)).then(res => {\n  expect(res.status).to.eq(200);\n  expect(res.body.firstname, 'firstname actualizado').to.eq(changes.firstname);\n  expect(res.body.totalprice, 'totalprice actualizado').to.eq(changes.totalprice);\n  expect(res.body.additionalneeds, 'additionalneeds actualizado').to.eq(changes.additionalneeds);\n  expect(res.body.lastname, 'los campos no modificados se conservan').to.eq(payload.lastname);\n  expect(res.body.bookingdates).to.deep.equal(payload.bookingdates);\n});\n// Eliminar la reserva\ncy.then(() => (0, _bookingApi.deleteBooking)(bookingId, token)).then(res => {\n  // La documentación de Restful Booker define 201 Created para DELETE\n  // (lo convencional sería 200/204: se reporta como hallazgo)\n  expect(res.status, 'DELETE /booking/{id} status').to.eq(201);\n  (0, _bookingApi.expectResponseTime)(res, 'DELETE /booking/{id}');\n});\n// 7. Validar que la reserva ya no está disponible\ncy.then(() => (0, _bookingApi.getBooking)(bookingId)).then(res => {\n  expect(res.status, 'GET de una reserva eliminada').to.eq(404);\n  bookingId = null; // ya se eliminó: el teardown no tiene nada que limpiar\n});",
+              "err": {},
+              "uuid": "9877b8d9-cbc8-4518-9159-e9173f4f7a31",
+              "parentUUID": "c4418ac1-3bd4-4c6f-ad57-bbb0618f8160",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [
+            {
+              "uuid": "a3b7f8b9-4182-43b6-9ac0-33f6bd5fd373",
+              "title": "Manejo de errores",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "API-NEG-01: no permite actualizar sin token (403) y la reserva no cambia",
+                  "fullTitle": "API Restful Booker - Ciclo de vida de una reserva Manejo de errores API-NEG-01: no permite actualizar sin token (403) y la reserva no cambia",
+                  "timedOut": null,
+                  "duration": 407,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.then(() => (0, _bookingApi.updateBooking)(bookingId, (0, _bookingBuilder.buildBooking)({\n  firstname: 'NoAutorizado'\n}))).then(res => {\n  expect(res.status).to.eq(403);\n});\ncy.then(() => (0, _bookingApi.getBooking)(bookingId)).then(res => {\n  expect(res.body, 'la reserva conserva sus datos originales').to.deep.equal(original);\n});",
+                  "err": {},
+                  "uuid": "419808ff-6bf4-498c-ad1d-44dd193169fd",
+                  "parentUUID": "a3b7f8b9-4182-43b6-9ac0-33f6bd5fd373",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "API-NEG-02: no permite eliminar sin token (403) y la reserva sigue existiendo",
+                  "fullTitle": "API Restful Booker - Ciclo de vida de una reserva Manejo de errores API-NEG-02: no permite eliminar sin token (403) y la reserva sigue existiendo",
+                  "timedOut": null,
+                  "duration": 347,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.then(() => (0, _bookingApi.deleteBooking)(bookingId)).then(res => {\n  expect(res.status).to.eq(403);\n});\ncy.then(() => (0, _bookingApi.getBooking)(bookingId)).its('status').should('eq', 200);",
+                  "err": {},
+                  "uuid": "f32a458a-b2ac-410b-88bb-690f7c870d80",
+                  "parentUUID": "a3b7f8b9-4182-43b6-9ac0-33f6bd5fd373",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "API-NEG-03: consultar un id inexistente responde 404",
+                  "fullTitle": "API Restful Booker - Ciclo de vida de una reserva Manejo de errores API-NEG-03: consultar un id inexistente responde 404",
+                  "timedOut": null,
+                  "duration": 250,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "(0, _bookingApi.getBooking)(999999999).its('status').should('eq', 404);",
+                  "err": {},
+                  "uuid": "3b6e0d55-4df0-4203-9ffa-523c0b084a63",
+                  "parentUUID": "a3b7f8b9-4182-43b6-9ac0-33f6bd5fd373",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "API-NEG-04: no crea una reserva con payload incompleto",
+                  "fullTitle": "API Restful Booker - Ciclo de vida de una reserva Manejo de errores API-NEG-04: no crea una reserva con payload incompleto",
+                  "timedOut": null,
+                  "duration": 367,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "const _buildBooking = (0, _bookingBuilder.buildBooking)(),\n  {\n    firstname\n  } = _buildBooking,\n  incomplete = (0, _objectWithoutProperties2.default)(_buildBooking, _excluded); // sin firstname\n(0, _bookingApi.createBooking)(incomplete).then(res => {\n  cy.log(`Status recibido: ${res.status}`);\n  expect(res.status, 'el request es rechazado').to.be.at.least(400);\n  expect(res.body, 'no se genera un bookingid').not.to.have.property('bookingid');\n  // La API responde 500 Internal Server Error. Lo correcto sería 400 Bad Request con un\n  // mensaje descriptivo\n});",
+                  "err": {},
+                  "uuid": "1af3b967-37de-4623-9eff-302adbdf395d",
+                  "parentUUID": "a3b7f8b9-4182-43b6-9ac0-33f6bd5fd373",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "419808ff-6bf4-498c-ad1d-44dd193169fd",
+                "f32a458a-b2ac-410b-88bb-690f7c870d80",
+                "3b6e0d55-4df0-4203-9ffa-523c0b084a63",
+                "1af3b967-37de-4623-9eff-302adbdf395d"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 1371,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [
+            "9877b8d9-cbc8-4518-9159-e9173f4f7a31"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2212,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "95409834-476d-442b-bbac-f0f7d5e946c7",
+      "title": "",
+      "fullFile": "ui\\e2e\\flujo1-compra.cy.js",
+      "file": "ui\\e2e\\flujo1-compra.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "255d379c-c59b-4491-9a4b-5bd9f6b1bef0",
+          "title": "Flujo 1 - Selección dinámica y validación de compra",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "compra el producto de menor y de mayor precio y valida Subtotal + Impuesto = Total",
+              "fullTitle": "Flujo 1 - Selección dinámica y validación de compra compra el producto de menor y de mayor precio y valida Subtotal + Impuesto = Total",
+              "timedOut": null,
+              "duration": 4067,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 2. Ordenar por precio (low to high) y validar que el orden sea real\n_InventoryPage.default.sortBy('lohi');\n_InventoryPage.default.getProducts().then(products => {\n  const prices = products.map(p => p.price);\n  const sortedPrices = [...prices].sort((a, b) => a - b);\n  expect(prices, 'el catálogo queda ordenado de menor a mayor precio').to.deep.equal(sortedPrices);\n  // 3 y 4. Selección dinámica: se calcula el mínimo y el máximo con los precios leídos,\n  // sin depender del orden visual, de nombres ni de posiciones.\n  const cheapest = products.reduce((min, p) => p.price < min.price ? p : min);\n  const mostExpensive = products.reduce((max, p) => p.price > max.price ? p : max);\n  expect(cheapest.name, 'se seleccionan dos productos distintos').not.to.equal(mostExpensive.name);\n  cy.log(`Menor precio: ${cheapest.name} (${(0, _money.formatCents)(cheapest.price)})`);\n  cy.log(`Mayor precio: ${mostExpensive.name} (${(0, _money.formatCents)(mostExpensive.price)})`);\n  _InventoryPage.default.addToCart(cheapest.name);\n  _InventoryPage.default.addToCart(mostExpensive.name);\n  _HeaderComponent.default.cartCountShouldBe(2);\n  // El carrito contiene exactamente los productos seleccionados, con el mismo precio del catálogo\n  _HeaderComponent.default.openCart();\n  _CartPage.default.shouldBeVisible();\n  _CartPage.default.getItems().then(items => {\n    expect(items, 'productos en el carrito').to.have.deep.members([cheapest, mostExpensive]);\n  });\n  // 5. Checkout\n  _CartPage.default.goToCheckout();\n  cy.fixture('checkout').then(({\n    valid\n  }) => {\n    _CheckoutPage.default.fillInformation(valid);\n  });\n  _CheckoutPage.default.continue();\n  // 6. Validación por fórmula (montos en centavos)\n  _CheckoutPage.default.getSummaryAmounts().then(({\n    subtotal,\n    tax,\n    total\n  }) => {\n    cy.log(`Subtotal ${(0, _money.formatCents)(subtotal)} + Impuesto ${(0, _money.formatCents)(tax)} = Total ${(0, _money.formatCents)(total)}`);\n    expect(subtotal, 'Subtotal = suma de los precios de los productos seleccionados').to.equal(cheapest.price + mostExpensive.price);\n    expect(tax, 'el impuesto es mayor que cero').to.be.greaterThan(0);\n    expect(subtotal + tax, 'Subtotal + Impuesto = Total').to.equal(total);\n  });\n  // 7. Confirmación de la compra\n  _CheckoutPage.default.finish();\n  _CheckoutPage.default.orderShouldBeConfirmed();\n  _HeaderComponent.default.cartBadgeShouldNotExist();\n});",
+              "err": {},
+              "uuid": "936e2560-ca63-4983-a194-0c3265cef7e1",
+              "parentUUID": "255d379c-c59b-4491-9a4b-5bd9f6b1bef0",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "936e2560-ca63-4983-a194-0c3265cef7e1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4067,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

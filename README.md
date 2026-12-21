@@ -58,8 +58,8 @@ qa-technical-test/
 ├── performance/                 # Script de k6
 ├── pipeline/ci.yml              # Copia de referencia del workflow
 ├── .github/workflows/ci.yml     # Workflow que ejecuta GitHub Actions
-├── documentation/               # Estrategia, casos, resultados, hallazgos, conclusiones y evidencias
-├── reports/                     # Reportes generados (no se versionan)
+├── documentation/               # Estrategia, casos, resultados, hallazgos, conclusiones, evidencias y reportes
+├── reports/                     # Reportes generados en cada ejecución (no se versionan)
 └── cypress.config.js
 ```
 
@@ -194,7 +194,16 @@ Los reportes se generan y publican **aunque las pruebas fallen** (`if: always()`
 
 En el pipeline, los reportes se publican como artefactos de cada ejecución (`reporte-cypress-N` y `reporte-k6-N`, retención de 14 días). Se descargan desde la sección *Artifacts* del resumen del run.
 
-La carpeta `reports/` no se versiona; las evidencias que se conservan están en [`documentation/evidencias/`](documentation/evidencias/).
+La carpeta `reports/` no se versiona. Los reportes de la ejecución entregada se conservan en [`documentation/reportes/`](documentation/reportes/):
+
+| Reporte | Archivo |
+|---|---|
+| Reporte HTML de Cypress (UI + API, archivo único) | [reporte-cypress.html](documentation/reportes/reporte-cypress.html) |
+| JSON consolidado de Cypress | [reporte-cypress.json](documentation/reportes/reporte-cypress.json) |
+| Reporte HTML de k6 | [k6-summary.html](documentation/reportes/k6-summary.html) |
+| JSON de k6 (todas las métricas) | [k6-summary.json](documentation/reportes/k6-summary.json) |
+
+Los archivos HTML se ven descargándolos y abriéndolos en el navegador (GitHub muestra su código fuente).
 
 ---
 
@@ -239,9 +248,9 @@ Detalle completo en [04-reporte-de-hallazgos.md](documentation/04-reporte-de-hal
 | Evidencia | Archivo |
 |---|---|
 | Pipeline exitoso | [01-pipeline-exitoso.png](documentation/evidencias/01-pipeline-exitoso.png) |
-| Pull request con el pipeline fallido | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
-| Resumen del run fallido (Cypr| Pull request con el pipeline fallido (pestaña *Checks*: Cypress Fallido, k6 Exitoso) | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
-de Cypress (UI + API) | [04-reportecypress.png](documentation/evidencias/04-reporte-cypress.png) |
+| Pull request con el pipeline fallido (pestaña *Checks*: Cypress fallido, k6 exitoso) | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
+| Resumen del run fallido (reportes publicados aunque las pruebas fallen) | [03-run-fallido.png](documentation/evidencias/03-run-fallido.png) |
+| Reporte HTML de Cypress (UI + API) | [04-reporte-cypress.png](documentation/evidencias/04-reporte-cypress.png) |
 | Reporte de k6 | [05-reporte-k6.png](documentation/evidencias/05-reporte-k6.png) |
 | DEF-01: resumen y confirmación de una compra con carrito vacío | [DEF-01b-resumen-carrito-vacio.png](documentation/evidencias/DEF-01b-resumen-carrito-vacio.png) · [DEF-01-checkout-carrito-vacio.png](documentation/evidencias/DEF-01-checkout-carrito-vacio.png) |
 | DEF-02: código postal inválido | [DEF-02-codigo-postal-invalido.png](documentation/evidencias/DEF-02-codigo-postal-invalido.png) |
@@ -250,9 +259,6 @@ de Cypress (UI + API) | [04-reportecypress.png](documentation/evidencias/04-repo
 La ejecución fallida se provocó de forma intencional en el [pull request #1](https://github.com/ItsJulian777/qa-technical-test/pull/1) (rama `demo/pipeline-fallido`), cambiando una aserción del Flujo 2. Se dejó sin fusionar para conservar la evidencia. Ejecuciones de referencia: [run exitoso](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626486135) · [run fallido](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626962054).
 
 Las capturas se generan automáticamente con Cypress (`npm run evidencias`, ver [`ui/evidence/evidencias.cy.js`](ui/evidence/evidencias.cy.js)), lo que las hace reproducibles.
-i.log) |
-
-La ejecución fallida se provocó de forma intencional en el pull request [`demo/pipeline-fallido`](https://github.com/ItsJulian777/qa-technical-test/pulls), cambiando una aserción. Se dejó sin fusionar para conservar la evidencia.
 
 ---
 
