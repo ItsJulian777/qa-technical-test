@@ -1,8 +1,8 @@
-# QA Technical Test – Automatización UI, API, rendimiento y CI/CD
+# QA  Test – Automatización UI, API, rendimiento y CI/CD
 
 [![QA Tests](https://github.com/ItsJulian777/qa-technical-test/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ItsJulian777/qa-technical-test/actions/workflows/ci.yml)
 
-Solución de la prueba técnica de aseguramiento de la calidad. En un único repositorio conviven:
+Solución de la prueba técnica
 
 - **Automatización UI** sobre [SauceDemo](https://www.saucedemo.com): flujo de compra con validación de montos y flujo de carrito con validaciones.
 - **Automatización API** sobre [Restful Booker](https://restful-booker.herokuapp.com/apidoc/index.html): ciclo de vida completo de una reserva y manejo de errores.
@@ -69,7 +69,7 @@ qa-technical-test/
 
 - **Node.js 18 o superior** y npm.
 - **Git**.
-- **k6** (solo para la prueba de rendimiento). Instalación en Windows: `winget install k6 --source winget`. Otras plataformas: [guía oficial de instalación](https://grafana.com/docs/k6/latest/set-up/install-k6/).
+- **k6** (solo para la prueba de rendimiento). Instalación en Windows: `winget install k6 --source winget`. 
 - **Google Chrome** (opcional en local; es el navegador que usa el pipeline).
 - Acceso a internet: las pruebas se ejecutan contra los servicios públicos de SauceDemo y Restful Booker.
 
@@ -91,13 +91,13 @@ npm ci
 
 Toda la configuración está en `cypress.config.js`, separada según el tipo de dato:
 
-| Bloque | Contenido | Cómo se lee |
+| Bloque | Contenido | 
 |---|---|---|
-| `e2e` | `baseUrl` de SauceDemo, patrón de specs (UI + API), timeouts | Configuración de Cypress |
-| `expose` | Valores públicos: `apiUrl`, `apiMaxResponseTime` (umbral de tiempo de respuesta, 3000 ms) | `Cypress.expose('apiUrl')`, síncrono |
-| `env` | Valores sensibles: `apiUser`, `apiPassword` | `cy.env(['apiUser', 'apiPassword'])`, no se imprimen en los logs |
+| `e2e` | `baseUrl` de SauceDemo, patrón de specs (UI + API), timeouts | 
+| `expose` | Valores públicos: `apiUrl`, `apiMaxResponseTime` (umbral de tiempo de respuesta, 3000 ms) | 
+| `env` | Valores sensibles: `apiUser`, `apiPassword` | 
 
-Las credenciales incluidas son las públicas de demo de Restful Booker. En un entorno real se definirían como secretos y variables de entorno:
+Las credenciales incluidas son las públicas de demo de Restful Booker. 
 
 ```bash
 CYPRESS_apiUser=usuario CYPRESS_apiPassword=clave npm test
@@ -154,9 +154,7 @@ Ejecuta `performance/get-bookings.load.js`: warm-up, ramp-up de 30 s a 10 usuari
 node api/exploratory/explorar-hallazgos.mjs
 ```
 
-No forma parte de la suite. Reproduce los comportamientos sospechosos de la API y muestra request y response de cada uno; se usó para confirmar los hallazgos. Elimina las reservas que crea.
-
-### Generación de evidencias
+No forma parte de la suite. Reprodu### Generación de evidencias
 
 ```bash
 npm test && npm run report && npm run perf   # genera los reportes locales
@@ -206,10 +204,10 @@ La carpeta `reports/` no se versiona; las evidencias que se conservan están en 
 
 | Suite | Tests | Resultado |
 |---|---|---|
-| Smoke | 1 | ✅ |
-| Flujo 1 – Compra con validación de montos | 1 | ✅ |
-| Flujo 2 – Carrito y validaciones (incluye 3 casos parametrizados) | 4 | ✅ |
-| API – Ciclo de vida y manejo de errores | 5 | ✅ |
+| Smoke | 1 | Exitoso |
+| Flujo 1 – Compra con validación de montos | 1 | Exitoso |
+| Flujo 2 – Carrito y validaciones (incluye 3 casos parametrizados) | 4 | Exitoso |
+| API – Ciclo de vida y manejo de errores | 5 | Exitoso |
 | **Total** | **11** | **11 / 11** |
 
 ### Rendimiento (`GET /booking`, 10 VUs)
@@ -217,10 +215,10 @@ La carpeta `reports/` no se versiona; las evidencias que se conservan están en 
 | Métrica | Resultado | Criterio |
 |---|---|---|
 | Tiempo promedio | 137 ms | — |
-| P90 | 210 ms | < 1.500 ms ✅ |
-| P95 | 216 ms | < 2.000 ms ✅ |
+| P90 | 210 ms | < 1.500 ms Exitoso |
+| P95 | 216 ms | < 2.000 ms Exitoso |
 | Throughput | 7,8 req/s | — |
-| Errores | 0 % | < 1 % ✅ |
+| Errores | 0 % | < 1 % Exitoso |
 
 **Conclusión:** el endpoint soporta adecuadamente la carga definida. Análisis completo, con alcance y limitaciones, en [03-resultados-rendimiento.md](documentation/03-resultados-rendimiento.md).
 
@@ -241,9 +239,9 @@ Detalle completo en [04-reporte-de-hallazgos.md](documentation/04-reporte-de-hal
 | Evidencia | Archivo |
 |---|---|
 | Pipeline exitoso | [01-pipeline-exitoso.png](documentation/evidencias/01-pipeline-exitoso.png) |
-| Pull request con el pipeline fallido (pestaña *Checks*: Cypress ❌, k6 ✅) | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
-| Resumen del run fallido (Cypress ❌, k6 ✅, reportes publicados igual) | [03-run-fallido.png](documentation/evidencias/03-run-fallido.png) |
-| Reporte HTML de Cypress (UI + API) | [04-reporte-cypress.png](documentation/evidencias/04-reporte-cypress.png) |
+| Pull request con el pipeline fallido | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
+| Resumen del run fallido (Cypr| Pull request con el pipeline fallido (pestaña *Checks*: Cypress Fallido, k6 Exitoso) | [02-pr-pipeline-fallido.png](documentation/evidencias/02-pr-pipeline-fallido.png) |
+de Cypress (UI + API) | [04-reportecypress.png](documentation/evidencias/04-reporte-cypress.png) |
 | Reporte de k6 | [05-reporte-k6.png](documentation/evidencias/05-reporte-k6.png) |
 | DEF-01: resumen y confirmación de una compra con carrito vacío | [DEF-01b-resumen-carrito-vacio.png](documentation/evidencias/DEF-01b-resumen-carrito-vacio.png) · [DEF-01-checkout-carrito-vacio.png](documentation/evidencias/DEF-01-checkout-carrito-vacio.png) |
 | DEF-02: código postal inválido | [DEF-02-codigo-postal-invalido.png](documentation/evidencias/DEF-02-codigo-postal-invalido.png) |
@@ -252,6 +250,9 @@ Detalle completo en [04-reporte-de-hallazgos.md](documentation/04-reporte-de-hal
 La ejecución fallida se provocó de forma intencional en el [pull request #1](https://github.com/ItsJulian777/qa-technical-test/pull/1) (rama `demo/pipeline-fallido`), cambiando una aserción del Flujo 2. Se dejó sin fusionar para conservar la evidencia. Ejecuciones de referencia: [run exitoso](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626486135) · [run fallido](https://github.com/ItsJulian777/qa-technical-test/actions/runs/50626962054).
 
 Las capturas se generan automáticamente con Cypress (`npm run evidencias`, ver [`ui/evidence/evidencias.cy.js`](ui/evidence/evidencias.cy.js)), lo que las hace reproducibles.
+i.log) |
+
+La ejecución fallida se provocó de forma intencional en el pull request [`demo/pipeline-fallido`](https://github.com/ItsJulian777/qa-technical-test/pulls), cambiando una aserción. Se dejó sin fusionar para conservar la evidencia.
 
 ---
 
@@ -266,27 +267,25 @@ Las capturas se generan automáticamente con Cypress (`npm run evidencias`, ver 
 - **Selección dinámica por precio.** Se leen todos los productos con su precio y se calcula el mínimo y el máximo en código; nada depende de nombres, posiciones ni del orden visual. Además se valida que el ordenamiento *low to high* sea real.
 - **Montos en centavos.** La fórmula `Subtotal + Impuesto = Total` se valida con enteros, porque en JavaScript `0.1 + 0.2 !== 0.3`.
 - **Precios distintos en el Flujo 2.** SauceDemo tiene dos productos con el mismo precio; se eligen 3 productos con precios distintos para que "eliminar el de mayor precio" no sea ambiguo, y el más caro se identifica leyendo los precios del carrito (estado real de la app).
-- **Cero esperas fijas.** No hay `cy.wait(ms)`: todas las esperas son explícitas mediante aserciones con reintento automático (`defaultCommandTimeout: 10000`).
-- **Independencia.** Cada test hace su propio login; Cypress limpia cookies y `localStorage` entre tests, así que el carrito siempre arranca vacío.
+
 - **Casos parametrizados** desde fixtures para los campos obligatorios del checkout.
 
 **Automatización API**
 - **`bookingid` dinámico** tomado del POST y reutilizado en GET, PUT y DELETE.
-- **Teardown en `afterEach`**: la reserva se elimina aunque el test falle a mitad de camino. Cada test negativo crea su propia reserva.
+
 - **Validación de contrato** con esquemas JSON (ajv), además de status, datos enviados vs. recibidos y tiempo de respuesta.
 - **Separar lo que la API hace de lo que debería hacer.** La suite valida el comportamiento documentado (por ejemplo, DELETE responde 201) para que el pipeline detecte regresiones, y las desviaciones del estándar se reportan como hallazgos.
-- **Secretos separados de la configuración pública** (`expose` vs. `env`), siguiendo el modelo de Cypress 16.
+
 
 **Rendimiento**
 - **Criterio de aceptación definido antes de ejecutar** mediante thresholds de k6.
 - **Warm-up excluido de las métricas** (tag `endpoint`), para no medir el arranque en frío del servidor de Heroku.
-- **30 s de ramp-up + 2 min sostenidos**, para medir dos minutos completos con la carga definida.
-- **Think time de 1 s** para simular usuarios reales; no es una espera a la aplicación, sino el ritmo de la carga.
+
 
 **Pipeline**
 - **Jobs en paralelo**, para que la prueba de carga no retrase el feedback funcional.
 - **Reportes siempre publicados** (`if: always()`), incluso cuando las pruebas fallan.
-- **Versión de k6 fijada** (2.4.0) en local y en CI, para resultados comparables.
+
 
 ---
 
@@ -302,6 +301,3 @@ Las capturas se generan automáticamente con Cypress (`npm run evidencias`, ver 
 
 ---
 
-## Uso de herramientas de IA
-
-Durante el desarrollo se utilizó un asistente de IA como apoyo para la planificación, la redacción de documentación y la generación de código. Toda la solución fue revisada, ejecutada y validada por el autor, que es responsable de su contenido.

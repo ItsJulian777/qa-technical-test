@@ -1,7 +1,4 @@
-/**
- * Genera el payload de una reserva válida con datos únicos por ejecución.
- * Los overrides permiten construir variantes (actualizaciones, casos negativos).
- */
+
 const isoDate = (daysFromToday) => {
   const d = new Date();
   d.setDate(d.getDate() + daysFromToday);

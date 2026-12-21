@@ -1,7 +1,7 @@
-/**
- * Esquemas JSON (draft-07) que definen el contrato esperado de Restful Booker.
- * Validan estructura, tipos y campos obligatorios de las respuestas.
- */
+
+// Esquemas JSON  que definen el Restful Booker.
+//Validan estructura, tipos y campos obligatorios de las respuestas.
+
 const isoDate = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' };
 
 export const bookingSchema = {

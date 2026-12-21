@@ -35,7 +35,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
     bookingId = null;
   });
 
-  // Teardown: si un test dejó una reserva creada (incluso si falló a mitad), se elimina
+  
   afterEach(() => {
     if (bookingId) {
       deleteBooking(bookingId, token);
@@ -59,7 +59,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
       cy.log(`bookingid generado: ${bookingId}`);
     });
 
-    // 3. Obtener la reserva con el bookingid dinámico
+   
     cy.then(() => getBooking(bookingId)).then((res) => {
       expect(res.status, 'GET /booking/{id} status').to.eq(200);
       expectSchema(res.body, bookingSchema, 'reserva consultada');
@@ -67,7 +67,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
       expectResponseTime(res, 'GET /booking/{id}');
     });
 
-    // 4. Actualizar la reserva (PUT reemplaza el recurso completo)
+    
     cy.then(() => updateBooking(bookingId, updatedPayload, token)).then((res) => {
       expect(res.status, 'PUT /booking/{id} status').to.eq(200);
       expectSchema(res.body, bookingSchema, 'respuesta de actualización');
@@ -75,7 +75,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
       expectResponseTime(res, 'PUT /booking/{id}');
     });
 
-    // 5. Consultar de nuevo y validar que la actualización persistió
+    
     cy.then(() => getBooking(bookingId)).then((res) => {
       expect(res.status).to.eq(200);
       expect(res.body.firstname, 'firstname actualizado').to.eq(changes.firstname);
@@ -85,7 +85,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
       expect(res.body.bookingdates).to.deep.equal(payload.bookingdates);
     });
 
-    // 6. Eliminar la reserva
+    // Eliminar la reserva
     cy.then(() => deleteBooking(bookingId, token)).then((res) => {
       // La documentación de Restful Booker define 201 Created para DELETE
       // (lo convencional sería 200/204: se reporta como hallazgo)
@@ -104,7 +104,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
     let original;
 
     beforeEach(() => {
-      // Cada test negativo crea su propia reserva: no depende de otros tests
+      
       original = buildBooking();
       createBooking(original).then((res) => {
         expect(res.status).to.eq(200);
@@ -139,7 +139,7 @@ describe('API Restful Booker - Ciclo de vida de una reserva', () => {
         expect(res.status, 'el request es rechazado').to.be.at.least(400);
         expect(res.body, 'no se genera un bookingid').not.to.have.property('bookingid');
         // La API responde 500 Internal Server Error. Lo correcto sería 400 Bad Request con un
-        // mensaje descriptivo: documentado como hallazgo DEF-07.
+        // mensaje descriptivo
       });
     });
   });

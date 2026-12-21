@@ -4,12 +4,12 @@ class HeaderComponent {
     cartBadge: '[data-test="shopping-cart-badge"]',
   };
 
-  /** Valida el número que muestra el contador del carrito. */
+  // Valida el número que muestra el contador del carrito. //
   cartCountShouldBe(expected) {
     cy.get(this.selectors.cartBadge).should('have.text', String(expected));
   }
 
-  /** Valida que el contador no se muestre (carrito vacío). */
+  // Valida que el contador no se muestre (carrito vacío). //
   cartBadgeShouldNotExist() {
     cy.get(this.selectors.cartBadge).should('not.exist');
   }

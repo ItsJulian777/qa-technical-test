@@ -12,7 +12,7 @@ class CartPage {
     cy.url().should('include', '/cart.html');
   }
 
-  /** Lee los productos del carrito: [{ name, price }] con precio en centavos. */
+  // Lee los productos del carrito: [{ name, price }] con precio en centavos. //
   getItems() {
     return cy.get(this.selectors.item).then(($items) =>
       Cypress._.map($items, (item) => ({

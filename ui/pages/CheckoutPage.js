@@ -14,14 +14,14 @@ class CheckoutPage {
     completeHeader: '[data-test="complete-header"]',
   };
 
-  /** Paso 1: información del comprador. Solo escribe los campos que vengan con valor. */
+  // Paso 1: información del comprador. //
   fillInformation({ firstName, lastName, postalCode } = {}) {
     if (firstName) cy.get(this.selectors.firstName).type(firstName);
     if (lastName) cy.get(this.selectors.lastName).type(lastName);
     if (postalCode) cy.get(this.selectors.postalCode).type(postalCode);
   }
 
-  /** Valida que se sigue en el paso 1 del checkout (no se avanzó). */
+  // Valida que se sigue en el paso 1 del checkout (no se avanzó). //
   shouldStayOnInformationStep() {
     cy.url().should('include', '/checkout-step-one.html');
   }
@@ -34,7 +34,7 @@ class CheckoutPage {
     cy.get(this.selectors.error).should('be.visible').and('have.text', message);
   }
 
-  /** Paso 2: lee los montos del resumen. Devuelve { subtotal, tax, total } en centavos. */
+  // Paso 2: lee los montos del resumen. Devuelve { subtotal, tax, total } en centavos. //
   getSummaryAmounts() {
     return cy.get(this.selectors.subtotal).invoke('text').then((subtotalText) =>
       cy.get(this.selectors.tax).invoke('text').then((taxText) =>

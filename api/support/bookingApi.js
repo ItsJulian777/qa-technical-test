@@ -1,8 +1,9 @@
-/**
- * Cliente de la API de Restful Booker.
- * failOnStatusCode: false → los tests validan el status explícitamente,
- * incluidos los casos negativos (403, 404, 500...).
- */
+
+ 
+//Cliente de la API de Restful Booker.
+//failOnStatusCode: false → los tests validan el status explícitamente,
+ //incluidos los casos negativos (403, 404, 500...).
+ 
 const baseUrl = () => Cypress.expose('apiUrl');
 
 const jsonHeaders = {
@@ -22,13 +23,10 @@ const requestToken = (username, password) =>
     headers: jsonHeaders,
     body: { username, password },
     failOnStatusCode: false,
-    log: false, // evita mostrar las credenciales en el log de Cypress
+    log: false, 
   });
 
-/**
- * Obtiene un token. Sin argumentos usa las credenciales configuradas (cy.env, valores sensibles);
- * con argumentos permite probar credenciales inválidas.
- */
+
 export const createToken = (username, password) => {
   if (username !== undefined) {
     return requestToken(username, password);

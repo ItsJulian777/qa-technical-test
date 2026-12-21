@@ -1,11 +1,8 @@
-/**
- * Script de exploración (no forma parte de la suite automatizada).
- * Reproduce los comportamientos sospechosos de Restful Booker y muestra el request/response
- * de cada uno, para confirmar los hallazgos y usarlo como evidencia (log).
- *
- * Ejecución:  node api/exploratory/explorar-hallazgos.mjs
- * Requiere Node 18+ (fetch nativo).
- */
+
+ //Script de exploración (no forma parte de la suite automatizada).
+ //Reproduce los comportamientos sospechosos de Restful Booker y muestra el request/response
+ //de cada uno, para confirmar los hallazgos y usarlo como evidencia.
+ 
 const BASE_URL = 'https://restful-booker.herokuapp.com';
 const created = [];
 

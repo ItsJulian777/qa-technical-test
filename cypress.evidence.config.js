@@ -17,12 +17,12 @@ module.exports = defineConfig({
   env: base.env,
   reporter: 'spec',
   video: false,
-  // Carpeta temporal: Cypress la limpia antes de cada ejecución (no toca documentation/evidencias)
+
   screenshotsFolder: 'reports/evidence-tmp',
   e2e: {
     ...base.e2e,
     specPattern: 'ui/evidence/**/*.cy.js',
-    // Mismo tamaño que la ventana headless: las capturas no se escalan ni se recortan
+    
     viewportWidth: 1280,
     viewportHeight: 720,
     setupNodeEvents(on) {
