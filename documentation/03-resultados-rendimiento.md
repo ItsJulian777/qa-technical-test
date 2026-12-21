@@ -20,15 +20,8 @@
 - **Think time de 1 s:** simula usuarios reales que no disparan peticiones de forma continua. No equivale a un `Thread.sleep()` para esperar a la aplicación, sino que define el ritmo de la carga. Sin pausa, la prueba se convertiría en una prueba de máximo throughput, que no es lo pedido.
 - **Criterios de aceptación definidos antes de ejecutar** (thresholds de k6): P90 < 1,5 s · P95 < 2 s · errores < 1 % · checks > 99 %.
 
-## 2. Ambiente de ejecución
 
-| Dato | Valor |
-|---|---|
-| Fecha | 2026-12-19 |
-| Origen de la carga | Equipo local, Windows 11 (red residencial, Colombia) |
-| Servicio | Restful Booker, instancia pública en Heroku (compartida, sin SLA) |
-
-## 3. Resultados
+## 2. Resultados
 
 Métricas de las peticiones medidas (`endpoint:get_bookings`, sin warm-up):
 
@@ -44,16 +37,11 @@ Métricas de las peticiones medidas (`endpoint:get_bookings`, sin warm-up):
 | **Porcentaje de errores** | **0,00 %** (0 de 1.187) | < 1 % | Cumple |
 | Checks | 100 % (3.561 de 3.561) | > 99 % | Cumple |
 
-Desglose del tiempo de respuesta:
 
-| Fase | Promedio | P90 | P95 |
-|---|---|---|---|
-| Espera del servidor (`http_req_waiting`, TTFB) | 102 ms | 111 ms | 115 ms |
-| Descarga de la respuesta (`http_req_receiving`) | 35 ms | 105 ms | 109 ms |
 
-Warm-up: `/ping` respondió 201 en 149 ms y `/booking` 200 en 113 ms, por lo que el servidor ya estaba activo al iniciar la medición.
 
-## 4. Análisis
+
+## 3. Análisis
 
 **Throughput coherente con la carga.** Con 10 usuarios y 1 s de think time, el máximo teórico durante la fase sostenida es ≈ 10 / (1 + 0,137) ≈ 8,8 peticiones/s. Al promediar con los 30 s de ramp-up (en los que hay en promedio 5 usuarios), el valor esperado es ≈ 7,9 peticiones/s, prácticamente igual al medido (7,8). Esto confirma que **el servicio no fue el cuello de botella**: atendió todas las peticiones que la carga generó, sin acumular espera.
 
@@ -63,7 +51,7 @@ Warm-up: `/ping` respondió 201 en 149 ms y `/booking` 200 en 113 ms, por lo que
 
 **Sin errores.** 0 % de peticiones fallidas y 100 % de checks correctos: además de responder, el servicio devolvió siempre una lista válida.
 
-## 5. Conclusión: ¿el endpoint soporta la carga definida?
+## 4. Conclusión: ¿el endpoint soporta la carga definida?
 
 **Sí.** `GET /booking` soporta adecuadamente la carga de 10 usuarios virtuales:
 
@@ -74,12 +62,12 @@ Warm-up: `/ping` respondió 201 en 149 ms y `/booking` 200 en 113 ms, por lo que
 
 **Alcance y limitaciones de esta conclusión**
 
-- La carga es **ligera** (≈ 9 peticiones/s en la fase sostenida). El resultado demuestra que el servicio soporta *esta* carga; no permite afirmar cuál es su capacidad máxima. Para eso harían falta pruebas de estrés (aumentar VUs hasta encontrar el punto de quiebre) y de resistencia (mayor duración).
+- La carga es **ligera** . El resultado demuestra que el servicio soporta *esta* carga; no permite afirmar cuál es su capacidad máxima. Para eso harían falta pruebas de estrés (aumentar VUs hasta encontrar el punto de quiebre) y de resistencia (mayor duración).
 - El tiempo de respuesta **depende de la cantidad de reservas**: como el endpoint no tiene paginación, la respuesta crece con los datos y los tiempos de descarga aumentarían. Es un riesgo de escalabilidad del diseño de la API.
 - Restful Booker es un **ambiente público y compartido**: la carga de otros usuarios y los reinicios periódicos pueden alterar resultados en otras ejecuciones.
 - La carga se generó desde **un único origen** (equipo local). Los resultados incluyen la latencia de esa red y no representan usuarios distribuidos geográficamente.
 
-## 6. Segunda ejecución (verificación de consistencia)
+## 5. Segunda ejecución (verificación de consistencia)
 
 La prueba se volvió a ejecutar el 2026-12-21 con la misma configuración, para comprobar que los resultados son reproducibles:
 
@@ -97,7 +85,7 @@ La prueba se volvió a ejecutar el 2026-12-21 con la misma configuración, para 
 
 Los resultados son consistentes: los percentiles, el throughput y la ausencia de errores prácticamente no cambian. La diferencia está en un **pico aislado de 6,1 s** en la segunda ejecución, originado en el servidor (`http_req_waiting` máximo de 6.102 ms). Ese pico eleva el promedio, pero no afecta el P90 ni el P95. Esto muestra por qué los criterios de aceptación se definieron sobre percentiles y no sobre el promedio o el máximo, que son sensibles a valores atípicos; en un servicio de producción, un pico así merecería seguimiento en el monitoreo. La conclusión de la sección 5 se mantiene.
 
-## 7. Evidencia
+## 6. Evidencia
 
 - Reporte HTML (2.ª ejecución): [`documentation/reportes/k6-summary.html`](reportes/k6-summary.html)
 - Métricas completas (2.ª ejecución): [`documentation/reportes/k6-summary.json`](reportes/k6-summary.json)
