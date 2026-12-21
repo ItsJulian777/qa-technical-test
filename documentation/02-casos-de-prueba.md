@@ -4,7 +4,7 @@
 
 - **Tipo:** POS = positivo · NEG = negativo · NEG-BIZ = regla de negocio · FUN = funcional
 - **Prioridad:** P1 crítica · P2 alta · P3 media · P4 baja (según la estrategia de pruebas)
-- **Auto:** ✅ se automatiza en esta entrega · 🔜 candidato para automatizar más adelante · ❌ manual / no se automatiza
+- **Auto:** Sí = se automatiza en esta entrega · Pendiente = candidato para automatizar más adelante · No = manual / no se automatiza
 
 ---
 
@@ -39,47 +39,47 @@
 
 | ID | Caso | Tipo | Pasos / datos | Resultado esperado | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| UI-LOG-01 | Login exitoso con usuario estándar | POS | Ingresar `standard_user` / `secret_sauce` | Redirige a `/inventory.html` y se muestra el catálogo | P1 | ✅ (precondición de todos los flujos) |
-| UI-LOG-02 | Login con credenciales inválidas | NEG | Usuario y clave inválidos | Mensaje *"Epic sadface: Username and password do not match any user in this service"*; permanece en login | P2 | 🔜 |
-| UI-LOG-03 | Login con usuario bloqueado | NEG | `locked_out_user` | Mensaje *"Epic sadface: Sorry, this user has been locked out."* | P3 | 🔜 |
-| UI-LOG-04 | Login con campos vacíos | NEG | Sin usuario / sin clave | Mensaje *"Username is required"* / *"Password is required"* | P3 | 🔜 |
-| UI-LOG-05 | Acceso directo a una página interna sin sesión | NEG | Abrir `/inventory.html` sin login | Redirige al login con mensaje de acceso restringido | P3 | 🔜 |
+| UI-LOG-01 | Login exitoso con usuario estándar | POS | Ingresar `standard_user` / `secret_sauce` | Redirige a `/inventory.html` y se muestra el catálogo | P1 | Sí (precondición de todos los flujos) |
+| UI-LOG-02 | Login con credenciales inválidas | NEG | Usuario y clave inválidos | Mensaje *"Epic sadface: Username and password do not match any user in this service"*; permanece en login | P2 | Pendiente |
+| UI-LOG-03 | Login con usuario bloqueado | NEG | `locked_out_user` | Mensaje *"Epic sadface: Sorry, this user has been locked out."* | P3 | Pendiente |
+| UI-LOG-04 | Login con campos vacíos | NEG | Sin usuario / sin clave | Mensaje *"Username is required"* / *"Password is required"* | P3 | Pendiente |
+| UI-LOG-05 | Acceso directo a una página interna sin sesión | NEG | Abrir `/inventory.html` sin login | Redirige al login con mensaje de acceso restringido | P3 | Pendiente |
 
 ### 2.2 Catálogo y ordenamiento
 
 | ID | Caso | Tipo | Pasos / datos | Resultado esperado | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| UI-CAT-01 | Ordenar por *Price (low to high)* | FUN | Seleccionar la opción de ordenamiento | Los precios mostrados quedan en orden ascendente (se valida comparando la lista completa contra la misma lista ordenada en código) | P2 | ✅ (parte del Flujo 1) |
-| UI-CAT-02 | Ordenar por *Price (high to low)* | FUN | Seleccionar la opción | Precios en orden descendente | P3 | 🔜 |
-| UI-CAT-03 | Ordenar por nombre A-Z / Z-A | FUN | Seleccionar cada opción | Nombres en orden alfabético correspondiente | P4 | 🔜 |
-| UI-CAT-04 | Consistencia de precio entre catálogo, carrito y resumen | NEG-BIZ | Agregar un producto y recorrer hasta el resumen | El precio es idéntico en las tres vistas | P2 | ✅ (cubierto en Flujo 1) |
+| UI-CAT-01 | Ordenar por *Price (low to high)* | FUN | Seleccionar la opción de ordenamiento | Los precios mostrados quedan en orden ascendente (se valida comparando la lista completa contra la misma lista ordenada en código) | P2 | Sí (parte del Flujo 1) |
+| UI-CAT-02 | Ordenar por *Price (high to low)* | FUN | Seleccionar la opción | Precios en orden descendente | P3 | Pendiente |
+| UI-CAT-03 | Ordenar por nombre A-Z / Z-A | FUN | Seleccionar cada opción | Nombres en orden alfabético correspondiente | P4 | Pendiente |
+| UI-CAT-04 | Consistencia de precio entre catálogo, carrito y resumen | NEG-BIZ | Agregar un producto y recorrer hasta el resumen | El precio es idéntico en las tres vistas | P2 | Sí (cubierto en Flujo 1) |
 
 ### 2.3 Carrito
 
 | ID | Caso | Tipo | Pasos / datos | Resultado esperado | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| UI-CAR-01 | Agregar 3 productos distintos | POS | Agregar 3 productos seleccionados dinámicamente | Contador del carrito = 3; los 3 productos aparecen en el carrito | P1 | ✅ (Flujo 2) |
-| UI-CAR-02 | Eliminar el producto de mayor precio | NEG-BIZ | Desde el carrito, identificar por precio el más caro y eliminarlo | Contador = 2; el producto eliminado ya no está y los otros 2 sí | P1 | ✅ (Flujo 2) |
-| UI-CAR-03 | Empate de precio máximo | NEG-BIZ | Carrito con dos productos del mismo precio máximo | La regla elimina exactamente **un** producto y el contador baja en 1 | P3 | ❌ (se controla en la lógica de selección: se eligen productos con precios distintos) |
-| UI-CAR-04 | Eliminar todos los productos | FUN | Eliminar uno a uno | El contador desaparece y el carrito queda vacío | P3 | 🔜 |
-| UI-CAR-05 | Persistencia del carrito al recargar | FUN | Agregar productos y recargar la página | Los productos y el contador se mantienen | P3 | 🔜 |
-| UI-CAR-06 | Botón *Add to cart* cambia a *Remove* | FUN | Agregar un producto | El botón del producto cambia a *Remove* | P4 | ❌ (bajo valor, se valida implícitamente) |
+| UI-CAR-01 | Agregar 3 productos distintos | POS | Agregar 3 productos seleccionados dinámicamente | Contador del carrito = 3; los 3 productos aparecen en el carrito | P1 | Sí (Flujo 2) |
+| UI-CAR-02 | Eliminar el producto de mayor precio | NEG-BIZ | Desde el carrito, identificar por precio el más caro y eliminarlo | Contador = 2; el producto eliminado ya no está y los otros 2 sí | P1 | Sí (Flujo 2) |
+| UI-CAR-03 | Empate de precio máximo | NEG-BIZ | Carrito con dos productos del mismo precio máximo | La regla elimina exactamente **un** producto y el contador baja en 1 | P3 | No (se controla en la lógica de selección: se eligen productos con precios distintos) |
+| UI-CAR-04 | Eliminar todos los productos | FUN | Eliminar uno a uno | El contador desaparece y el carrito queda vacío | P3 | Pendiente |
+| UI-CAR-05 | Persistencia del carrito al recargar | FUN | Agregar productos y recargar la página | Los productos y el contador se mantienen | P3 | Pendiente |
+| UI-CAR-06 | Botón *Add to cart* cambia a *Remove* | FUN | Agregar un producto | El botón del producto cambia a *Remove* | P4 | No (bajo valor, se valida implícitamente) |
 
 ### 2.4 Checkout
 
 | ID | Caso | Tipo | Pasos / datos | Resultado esperado | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| UI-CHK-01 | Checkout sin ningún dato obligatorio | NEG | Pulsar *Continue* con el formulario vacío | Mensaje *"Error: First Name is required"*; no avanza al paso 2 | P1 | ✅ (Flujo 2) |
-| UI-CHK-02 | Checkout sin nombre | NEG | Apellido y código postal llenos | *"Error: First Name is required"* | P2 | ✅ (data-driven) |
-| UI-CHK-03 | Checkout sin apellido | NEG | Nombre y código postal llenos | *"Error: Last Name is required"* | P2 | ✅ (data-driven) |
-| UI-CHK-04 | Checkout sin código postal | NEG | Nombre y apellido llenos | *"Error: Postal Code is required"* | P2 | ✅ (data-driven) |
-| UI-CHK-05 | Compra completa con productos de menor y mayor precio | POS | Flujo 1 completo | Llega a la confirmación *"Thank you for your order!"* | P1 | ✅ (Flujo 1) |
-| UI-CHK-06 | `Subtotal + Impuesto = Total` | NEG-BIZ | En el resumen, extraer los tres montos | La suma, calculada en código (en centavos), es igual al total mostrado | P1 | ✅ (Flujo 1) |
-| UI-CHK-07 | Subtotal = suma de los precios de los productos agregados | NEG-BIZ | Comparar el subtotal con los precios capturados en el catálogo | Coinciden exactamente | P1 | ✅ (Flujo 1) |
-| UI-CHK-08 | Checkout con carrito vacío | NEG-BIZ | Ir al carrito sin productos y pulsar *Checkout* | El sistema **no** debería permitir iniciar una compra sin productos | P2 | 🔜 (posible hallazgo: verificar comportamiento) |
-| UI-CHK-09 | Código postal con formato inválido | NEG | Código postal con letras/símbolos (`abc!@#`) | Debería rechazarse o validarse el formato | P3 | ❌ (no hay requerimiento de formato; se documenta como observación si se acepta) |
-| UI-CHK-10 | Cancelar el checkout | FUN | Pulsar *Cancel* en el paso 1 o 2 | Vuelve al carrito / catálogo y conserva los productos | P3 | 🔜 |
-| UI-CHK-11 | Carrito vacío después de la compra | FUN | Completar una compra y volver al catálogo | El contador del carrito desaparece | P2 | 🔜 |
+| UI-CHK-01 | Checkout sin ningún dato obligatorio | NEG | Pulsar *Continue* con el formulario vacío | Mensaje *"Error: First Name is required"*; no avanza al paso 2 | P1 | Sí (Flujo 2) |
+| UI-CHK-02 | Checkout sin nombre | NEG | Apellido y código postal llenos | *"Error: First Name is required"* | P2 | Sí (data-driven) |
+| UI-CHK-03 | Checkout sin apellido | NEG | Nombre y código postal llenos | *"Error: Last Name is required"* | P2 | Sí (data-driven) |
+| UI-CHK-04 | Checkout sin código postal | NEG | Nombre y apellido llenos | *"Error: Postal Code is required"* | P2 | Sí (data-driven) |
+| UI-CHK-05 | Compra completa con productos de menor y mayor precio | POS | Flujo 1 completo | Llega a la confirmación *"Thank you for your order!"* | P1 | Sí (Flujo 1) |
+| UI-CHK-06 | `Subtotal + Impuesto = Total` | NEG-BIZ | En el resumen, extraer los tres montos | La suma, calculada en código (en centavos), es igual al total mostrado | P1 | Sí (Flujo 1) |
+| UI-CHK-07 | Subtotal = suma de los precios de los productos agregados | NEG-BIZ | Comparar el subtotal con los precios capturados en el catálogo | Coinciden exactamente | P1 | Sí (Flujo 1) |
+| UI-CHK-08 | Checkout con carrito vacío | NEG-BIZ | Ir al carrito sin productos y pulsar *Checkout* | El sistema **no** debería permitir iniciar una compra sin productos | P2 | Pendiente (posible hallazgo: verificar comportamiento) |
+| UI-CHK-09 | Código postal con formato inválido | NEG | Código postal con letras/símbolos (`abc!@#`) | Debería rechazarse o validarse el formato | P3 | No (no hay requerimiento de formato; se documenta como observación si se acepta) |
+| UI-CHK-10 | Cancelar el checkout | FUN | Pulsar *Cancel* en el paso 1 o 2 | Vuelve al carrito / catálogo y conserva los productos | P3 | Pendiente |
+| UI-CHK-11 | Carrito vacío después de la compra | FUN | Completar una compra y volver al catálogo | El contador del carrito desaparece | P2 | Pendiente |
 
 ---
 
@@ -87,24 +87,24 @@
 
 | ID | Caso | Tipo | Request | Resultado esperado | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| API-AUTH-01 | Obtener token con credenciales válidas | POS | `POST /auth` | 200 y un `token` no vacío | P1 | ✅ |
-| API-AUTH-02 | Obtener token con credenciales inválidas | NEG | `POST /auth` con clave errada | No retorna token (la API responde `{"reason":"Bad credentials"}`) | P3 | 🔜 |
-| API-BK-01 | Crear una reserva | POS | `POST /booking` con payload válido | Status de éxito; respuesta con `bookingid` numérico y objeto `booking` | P1 | ✅ |
-| API-BK-02 | Validar la estructura de la respuesta de creación | POS | — | La respuesta cumple el esquema JSON (tipos y campos obligatorios) | P1 | ✅ |
-| API-BK-03 | Datos enviados vs. recibidos al crear | NEG-BIZ | — | Cada campo de `booking` coincide con el payload enviado | P1 | ✅ |
-| API-BK-04 | Consultar la reserva creada | POS | `GET /booking/{bookingid}` | 200; los datos coinciden con los creados | P1 | ✅ |
-| API-BK-05 | Actualizar la reserva | POS | `PUT /booking/{bookingid}` con token | 200; la respuesta refleja los cambios | P1 | ✅ |
-| API-BK-06 | Verificar la actualización | POS | `GET /booking/{bookingid}` | Los campos actualizados persisten; el resto no cambia | P1 | ✅ |
-| API-BK-07 | Eliminar la reserva | POS | `DELETE /booking/{bookingid}` con token | Status de éxito según la documentación de la API (201) | P1 | ✅ |
-| API-BK-08 | Verificar que la reserva ya no existe | NEG | `GET /booking/{bookingid}` | 404 Not Found | P1 | ✅ |
-| API-BK-09 | Tiempo de respuesta | FUN | Todas las operaciones del ciclo | Cada respuesta por debajo del umbral definido (p. ej. 3 s, tolerante al *cold start*) | P2 | ✅ |
-| API-NEG-01 | Actualizar sin token | NEG | `PUT /booking/{id}` sin cookie | 403 Forbidden; la reserva no cambia | P2 | ✅ |
-| API-NEG-02 | Eliminar sin token | NEG | `DELETE /booking/{id}` sin cookie | 403 Forbidden; la reserva sigue existiendo | P2 | ✅ |
-| API-NEG-03 | Consultar un id inexistente | NEG | `GET /booking/999999999` | 404 Not Found | P2 | ✅ |
-| API-NEG-04 | Crear con payload incompleto | NEG | `POST /booking` sin campos obligatorios | Debería responder 400 Bad Request con un mensaje claro | P2 | ✅ (posible hallazgo: verificar comportamiento real) |
-| API-NEG-05 | Crear con fechas incoherentes | NEG-BIZ | `checkout` anterior a `checkin` | Debería rechazarse | P3 | 🔜 (posible hallazgo) |
-| API-NEG-06 | Crear con tipos inválidos | NEG | `totalprice: "abc"` | Debería rechazarse con 400 | P3 | 🔜 |
-| API-HC-01 | Health check | POS | `GET /ping` | Servicio disponible | P2 | ✅ (criterio de entrada / warm-up) |
+| API-AUTH-01 | Obtener token con credenciales válidas | POS | `POST /auth` | 200 y un `token` no vacío | P1 | Sí |
+| API-AUTH-02 | Obtener token con credenciales inválidas | NEG | `POST /auth` con clave errada | No retorna token (la API responde `{"reason":"Bad credentials"}`) | P3 | Pendiente |
+| API-BK-01 | Crear una reserva | POS | `POST /booking` con payload válido | Status de éxito; respuesta con `bookingid` numérico y objeto `booking` | P1 | Sí |
+| API-BK-02 | Validar la estructura de la respuesta de creación | POS | — | La respuesta cumple el esquema JSON (tipos y campos obligatorios) | P1 | Sí |
+| API-BK-03 | Datos enviados vs. recibidos al crear | NEG-BIZ | — | Cada campo de `booking` coincide con el payload enviado | P1 | Sí |
+| API-BK-04 | Consultar la reserva creada | POS | `GET /booking/{bookingid}` | 200; los datos coinciden con los creados | P1 | Sí |
+| API-BK-05 | Actualizar la reserva | POS | `PUT /booking/{bookingid}` con token | 200; la respuesta refleja los cambios | P1 | Sí |
+| API-BK-06 | Verificar la actualización | POS | `GET /booking/{bookingid}` | Los campos actualizados persisten; el resto no cambia | P1 | Sí |
+| API-BK-07 | Eliminar la reserva | POS | `DELETE /booking/{bookingid}` con token | Status de éxito según la documentación de la API (201) | P1 | Sí |
+| API-BK-08 | Verificar que la reserva ya no existe | NEG | `GET /booking/{bookingid}` | 404 Not Found | P1 | Sí |
+| API-BK-09 | Tiempo de respuesta | FUN | Todas las operaciones del ciclo | Cada respuesta por debajo del umbral definido (p. ej. 3 s, tolerante al *cold start*) | P2 | Sí |
+| API-NEG-01 | Actualizar sin token | NEG | `PUT /booking/{id}` sin cookie | 403 Forbidden; la reserva no cambia | P2 | Sí |
+| API-NEG-02 | Eliminar sin token | NEG | `DELETE /booking/{id}` sin cookie | 403 Forbidden; la reserva sigue existiendo | P2 | Sí |
+| API-NEG-03 | Consultar un id inexistente | NEG | `GET /booking/999999999` | 404 Not Found | P2 | Sí |
+| API-NEG-04 | Crear con payload incompleto | NEG | `POST /booking` sin campos obligatorios | Debería responder 400 Bad Request con un mensaje claro | P2 | Sí (posible hallazgo: verificar comportamiento real) |
+| API-NEG-05 | Crear con fechas incoherentes | NEG-BIZ | `checkout` anterior a `checkin` | Debería rechazarse | P3 | Pendiente (posible hallazgo) |
+| API-NEG-06 | Crear con tipos inválidos | NEG | `totalprice: "abc"` | Debería rechazarse con 400 | P3 | Pendiente |
+| API-HC-01 | Health check | POS | `GET /ping` | Servicio disponible | P2 | Sí (criterio de entrada / warm-up) |
 
 ---
 
@@ -112,7 +112,7 @@
 
 | ID | Caso | Configuración | Métricas | Criterio de aceptación (definido antes de ejecutar) | Prior. | Auto |
 |---|---|---|---|---|---|---|
-| PERF-01 | Carga sobre `GET /booking` | 10 VUs, ramp-up 30 s, duración 2 min, con warm-up previo | Tiempo promedio, P90, P95, throughput, % de errores | Thresholds de k6: P90 < 1,5 s, P95 < 2 s, errores < 1 % | P3 | ✅ (k6) |
+| PERF-01 | Carga sobre `GET /booking` | 10 VUs, ramp-up 30 s, duración 2 min, con warm-up previo | Tiempo promedio, P90, P95, throughput, % de errores | Thresholds de k6: P90 < 1,5 s, P95 < 2 s, errores < 1 % | P3 | Sí (k6) |
 
 ---
 
@@ -126,7 +126,7 @@
 4. **Costo / beneficio:** ¿automatizarlo cuesta poco frente a lo que protege?
 5. **Valor como dato:** casos que solo cambian el dato de entrada (data-driven) se automatizan con una sola prueba parametrizada.
 
-**Automatizados en esta entrega (✅):**
+**Automatizados en esta entrega:**
 
 | Grupo | Casos | Justificación |
 |---|---|---|
@@ -136,9 +136,9 @@
 | Negativos API | API-NEG-01 a 04 | Protegen la seguridad (operaciones sin token) y el manejo de errores, con muy bajo costo adicional |
 | Rendimiento | PERF-01 | Requerido por la prueba; se ejecuta en un job separado del pipeline |
 
-**Candidatos para una siguiente iteración (🔜):** los negativos de login, los demás ordenamientos y los negativos adicionales de API. Tienen valor en regresión, pero su riesgo es menor que el de los flujos críticos.
+**Candidatos para una siguiente iteración (pendientes):** los negativos de login, los demás ordenamientos y los negativos adicionales de API. Tienen valor en regresión, pero su riesgo es menor que el de los flujos críticos.
 
-**No automatizados (❌):** casos de bajo valor que ya quedan cubiertos de forma implícita (UI-CAR-06), los que no tienen un requerimiento claro contra el cual afirmar (UI-CHK-09) o los que se controlan en el diseño de la prueba (UI-CAR-03).
+**No automatizados:** casos de bajo valor que ya quedan cubiertos de forma implícita (UI-CAR-06), los que no tienen un requerimiento claro contra el cual afirmar (UI-CHK-09) o los que se controlan en el diseño de la prueba (UI-CAR-03).
 
 > Los casos marcados como *posible hallazgo* se ejecutan y, si el comportamiento real se aparta del esperado, se documentan en el reporte de hallazgos.
 

@@ -38,11 +38,11 @@ Métricas de las peticiones medidas (`endpoint:get_bookings`, sin warm-up):
 | Tiempo promedio de respuesta | **137 ms** | — | — |
 | Mediana | 107 ms | — | — |
 | Mínimo / máximo | 88 ms / 246 ms | — | — |
-| **P90** | **210 ms** | < 1.500 ms | ✅ |
-| **P95** | **216 ms** | < 2.000 ms | ✅ |
+| **P90** | **210 ms** | < 1.500 ms | Cumple |
+| **P95** | **216 ms** | < 2.000 ms | Cumple |
 | **Throughput** | **7,8 peticiones/s** | — | — |
-| **Porcentaje de errores** | **0,00 %** (0 de 1.187) | < 1 % | ✅ |
-| Checks | 100 % (3.561 de 3.561) | > 99 % | ✅ |
+| **Porcentaje de errores** | **0,00 %** (0 de 1.187) | < 1 % | Cumple |
+| Checks | 100 % (3.561 de 3.561) | > 99 % | Cumple |
 
 Desglose del tiempo de respuesta:
 

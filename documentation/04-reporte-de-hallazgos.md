@@ -432,11 +432,11 @@ Cualquier cliente que evalúe solo el status code considerará exitoso un login 
 
 | Verificación | Resultado |
 |---|---|
-| `PUT` sin token | 403 Forbidden y la reserva no se modifica ✅ |
-| `DELETE` sin token | 403 Forbidden y la reserva sigue existiendo ✅ |
-| `GET` de una reserva eliminada | 404 Not Found ✅ |
-| Autenticación con credenciales válidas | 200 OK y un token ✅ |
-| Datos enviados vs. recibidos en `POST`, `GET` y `PUT` | Coinciden ✅ |
-| `GET /booking` bajo carga (10 VUs) | 0 % de errores, P95 216 ms ✅ |
-| Checkout sin datos obligatorios (nombre, apellido, código postal) | Mensaje de error correcto para cada campo ✅ |
-| Cálculo `Subtotal + Impuesto = Total` | Correcto ✅ |
+| `PUT` sin token | 403 Forbidden y la reserva no se modifica |
+| `DELETE` sin token | 403 Forbidden y la reserva sigue existiendo |
+| `GET` de una reserva eliminada | 404 Not Found |
+| Autenticación con credenciales válidas | 200 OK y un token |
+| Datos enviados vs. recibidos en `POST`, `GET` y `PUT` | Coinciden |
+| `GET /booking` bajo carga (10 VUs) | 0 % de errores, P95 216 ms |
+| Checkout sin datos obligatorios (nombre, apellido, código postal) | Mensaje de error correcto para cada campo |
+| Cálculo `Subtotal + Impuesto = Total` | Correcto |

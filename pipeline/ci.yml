@@ -56,9 +56,9 @@ jobs:
         run: |
           echo "## Resultado de las pruebas UI + API" >> $GITHUB_STEP_SUMMARY
           if [ "${{ steps.tests.outcome }}" = "success" ]; then
-            echo "✅ **Exitoso**: todas las pruebas pasaron." >> $GITHUB_STEP_SUMMARY
+            echo "**Resultado: EXITOSO**. Todas las pruebas pasaron." >> $GITHUB_STEP_SUMMARY
           else
-            echo "❌ **Fallido**: revisa el artefacto *reporte-cypress-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
+            echo "**Resultado: FALLIDO**. Revisa el artefacto *reporte-cypress-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
           fi
           if [ -f reports/mochawesome-merged.json ]; then
             node -e "const s=require('./reports/mochawesome-merged.json').stats; console.log('| Tests | Pasaron | Fallaron | Duración |\n|---|---|---|---|\n| '+s.tests+' | '+s.passes+' | '+s.failures+' | '+(s.duration/1000).toFixed(1)+' s |')" >> $GITHUB_STEP_SUMMARY
@@ -105,9 +105,9 @@ jobs:
         run: |
           echo "## Resultado de la prueba de rendimiento (10 VUs, GET /booking)" >> $GITHUB_STEP_SUMMARY
           if [ "${{ steps.perf.outcome }}" = "success" ]; then
-            echo "✅ **Exitoso**: se cumplen todos los thresholds." >> $GITHUB_STEP_SUMMARY
+            echo "**Resultado: EXITOSO**. Se cumplen todos los thresholds." >> $GITHUB_STEP_SUMMARY
           else
-            echo "❌ **Fallido**: no se cumplió algún threshold. Revisa el artefacto *reporte-k6-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
+            echo "**Resultado: FALLIDO**. No se cumplió algún threshold. Revisa el artefacto *reporte-k6-${{ github.run_number }}*." >> $GITHUB_STEP_SUMMARY
           fi
           if [ -f reports/k6-summary.json ]; then
             node -e "
