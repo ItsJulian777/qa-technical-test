@@ -1,6 +1,5 @@
 # Estrategia de pruebas
 
-> Documento breve que resume el criterio con el que se abordó la prueba técnica.
 
 ## 1. Alcance
 
