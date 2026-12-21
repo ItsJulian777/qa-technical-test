@@ -29,7 +29,7 @@ Solución de la prueba técnica
 
 ## Herramientas utilizadas
 
-| Herramienta | Versión | Uso | Por qué |
+| Herramienta | Versión | Uso |
 |---|---|---|
 | **Cypress** | 16.x | Pruebas UI y API | 
 | **ajv** | 8.x | Validación de esquemas JSON | 
@@ -92,7 +92,7 @@ npm ci
 Toda la configuración está en `cypress.config.js`, separada según el tipo de dato:
 
 | Bloque | Contenido | 
-|---|---|---|
+|---|---|
 | `e2e` | `baseUrl` de SauceDemo, patrón de specs (UI + API), timeouts | 
 | `expose` | Valores públicos: `apiUrl`, `apiMaxResponseTime` (umbral de tiempo de respuesta, 3000 ms) | 
 | `env` | Valores sensibles: `apiUser`, `apiPassword` | 
